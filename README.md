@@ -1,8 +1,14 @@
-# SYMBIOSE-TTA V4 - Tasks 1 + 2 + 3
+# SYMBIOSE-TTA V4 — Vision 2.0
 
 **Datathon Data-Territoires 2026 | prototype 4 decembre 2026**
 
-Version cumulée : **Task 1** (carte carbone 300 m), **Task 2** (suivi NDVI Sentinel-2 2019/2024), **Task 3** (parcelles de démonstration, secours hors connexion, rapports, graphiques). Le modèle XGBoost V4 (700 arbres), les 30 variables et les métadonnées de validation ont été conservés sans modification.
+**Application hébergée : https://symbiose-tta.streamlit.app/** (mode PRÉCALCULÉ, voir ci-dessous)
+
+Version cumulée : **Task 1** (carte carbone 300 m), **Task 2** (suivi NDVI Sentinel-2 2019/2024), **Task 3** (parcelles de démonstration, secours hors connexion, rapports, graphiques), **Task 4 / Vision 2.0** (intervalle d'incertitude calibré, carte de changement 2019-2024, scénarios économiques, modules d'aide à la décision). Le modèle XGBoost V4 (700 arbres), les 30 variables et les métadonnées de validation ont été conservés sans modification.
+
+## Application hébergée (Streamlit Community Cloud)
+
+L'application est déployée gratuitement sur **https://symbiose-tta.streamlit.app/**. Sur cette instance, les identifiants Earth Engine ne sont pas configurés : l'application fonctionne en **mode PRÉCALCULÉ** et le bandeau correspondant est affiché en permanence. Les analyses des parcelles de démonstration y sont servies depuis le **cache de réponses GEE réelles** (`.live_cache/`, extractions authentiques du 28/11/2026 vers 00:03 UTC : Talassemtane 38,70 t C/ha, Bab Berred 6,84 t C/ha, Derdara 14,61 t C/ha). Aucun nombre n'y est présenté comme une nouvelle acquisition satellite. Pour des analyses GEE **en direct**, lancer l'application en local avec les identifiants du projet (section Installation).
 
 ## Fonctionnement du mode jury
 
@@ -58,13 +64,17 @@ Test de connexion : `http://127.0.0.1:8000/health` et `http://127.0.0.1:8000/gee
 |---|---|
 | `api.py`, `app.py` | Backend existant et UI cumulée Tasks 1+2+3 |
 | `carbon_heatmap.py`, `vegetation_monitor.py` | Logique conservée des Tasks 1+2 |
+| `uncertainty.py`, `uncertainty_calibration_v4.json` | Intervalle P10-P90 calibré (couverture validée 82,48 %, IC95 80,4-84,3 %, domaine Rif) et badge de fiabilité |
+| `change_detection.py` | Carte de changement NDVI 2019-2024 (classes improved/degraded/stable/no_data, surfaces indicatives) |
+| `economic_scenarios.py` | Scénarios restauration / conservation / agroforesterie, variantes conservateur-central-optimiste, registre de paramètres |
+| `carbon_evolution.py`, `reforestation.py`, `fire_risk.py`, `mrv.py`, `marketplace.py`, `digital_twin.py`, `data_sources.py` | Modules Vision 2.0 d'aide à la décision (projections indicatives, non certifiées) |
 | `demo_support.py` | Presets, cache authentique sur disque, simulation volontaire, provenance |
 | `demo_fixtures/*.json` | 3 couples de résultats **synthétiques**, prêts hors connexion |
 | `report_export.py` | Exports CSV UTF-8 et PDF A4 français, mentions scientifiques |
 | `pitch_charts.py` | Progression spatiale V2→V4 et gain réel du modèle XGBoost V4 |
 | `jury_assets/` | 2 PNG prêts pour le pitch + exemple **synthétique** PDF/CSV |
 | `scripts/build_demo_fixtures.py` | Regénère les exemples synthétiques avec le modèle V4 et des features hypothétiques |
-| `tests/` | Tests de régression Tasks 1+2+3 |
+| `tests/` | Tests de régression Tasks 1-4 (61 tests) |
 | `symbiose_xgb_model_v4.json`, `model_metadata_v4.json` | Modèle V4 (30 variables) et métadonnées utilisés par l'API |
 | `symbiose_xgb_model_v3.json`, `model_metadata_v3.json` | Fichiers V3 originaux conservés (comparaison) |
 
@@ -77,13 +87,14 @@ python -m pip install pytest
 python -m pytest tests -q
 ```
 
-Tests effectués dans l'environnement de préparation : **19 tests passés** (logique pure Python, API manuelle, formats, source des chiffres et exports). Un PDF A4 d'exemple a aussi été rendu et inspecté. **Aucun test live avec les identifiants Earth Engine de l'utilisateur ni un lancement Streamlit de bout en bout n'a été possible ici.** Il est impératif de tester les 3 presets en GEE réel et la carte Folium depuis le PC du projet avant le 4 décembre.
+Tests effectués dans l'environnement de préparation : **61 tests passés** (logique pure Python, formats, source des chiffres, exports, incertitude, scénarios, carte de changement). Un PDF A4 d'exemple a aussi été rendu et inspecté. Depuis, les **tests live GEE des 3 presets ont réussi** (28/11/2026 vers 00:03 UTC : Talassemtane 38,70 t C/ha, Bab Berred 6,84, Derdara 14,61, réponses HTTP 200 enregistrées dans le cache) et un **lancement Streamlit de bout en bout a été vérifié** sur l'instance hébergée (analyse servie depuis le cache étiqueté PRÉCALCULÉ). Avant le 4 décembre, refaire ces vérifications depuis le PC du projet si une démonstration live GEE est prévue.
 
 ### Intégrité scientifique pendant le pitch
 
 - Le modèle XGBoost V4 apprend sur la **cible NASA GEDI L4B V2 (2019-04 à 2021-08)** avec des covariables satellitaires 2023 ; les stocks estimés ne sont **pas** des inventaires forestiers terrain vérifiés.
 - La conversion `t C × 44/12` est un **équivalent stoechiométrique** et ne prouve **aucun crédit carbone certifié**.
-- `P10–P90` quantifie la variation entre pixels ; ce n'est **pas un intervalle de confiance**.
+- `P10–P90` (cartes Tasks 1-3) quantifie la variation entre pixels ; ce n'est **pas un intervalle de confiance**.
+- L'intervalle d'incertitude de la Task 4 est **calibré** : couverture indépendante validée par nested spatial block CV à **82,48 % (IC95 80,4-84,3 %)**, variante à largeur proportionnelle à la densité prédite, valable dans le **domaine Rif** uniquement ; ce n'est pas une garantie à l'échelle d'une parcelle isolée.
 - Le suivi NDVI 2019/2024 est **un indicateur exploratoire**. Une variation d'indice ne démontre ni déforestation, ni reboisement, ni évolution du stock de carbone.
 - Le R² V1 = **0,2366** provenait d'un split **aléatoire**. V2 = **0,4433**, V3 = **0,4554** et V4 = **0,7152** sont comparables sous **5-fold Spatial Block CV**. Le gain V3 → V4 (`+0,2598 R²`) vient surtout du changement de cible (WCMC 2010 → NASA GEDI L4B), pas uniquement du modèle.
 - Le graphique d'importance est **le gain des splits XGBoost**, calculé sur le vrai modèle V4. **Ce n'est pas du SHAP**, et l'importance ne démontre aucune causalité.
@@ -91,7 +102,7 @@ Tests effectués dans l'environnement de préparation : **19 tests passés** (lo
 
 ## Checklist d'avant-pitch
 
-- Ouvrir les 3 presets et tester **les deux boutons réels GEE** sur le PC avec les bons credentials.
+- Ouvrir les 3 presets et tester **les deux boutons réels GEE** sur le PC avec les bons credentials (déjà validé le 28/11 côté préparation ; refaire sur le PC du projet si démo live prévue). Sinon, présenter l'instance hébergée en mode PRÉCALCULÉ.
 - Valider les nuages, le nombre de pixels exploitables, et l'existence de heatmap/NDVI layer.
 - Vérifier que `Charger le cache GEE existant` affiche bien la date de la réponse réellement extraite.
 - Tester une exécution synthétique instantanée **avec le panneau explicitement activé** ; vérifier le bandeau « SIMULATION SYNTHÉTIQUE ».
