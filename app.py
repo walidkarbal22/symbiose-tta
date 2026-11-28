@@ -87,6 +87,25 @@ def _ensure_local_api(base_url: str) -> None:
     print("[symbiose] local API did not become healthy within 90s", file=sys.stderr)
 
 
+def _load_gee_service_account_from_secrets() -> None:
+    """Expose a GEE service account stored in Streamlit secrets to the API via env,
+    so hosted instances can run live Earth Engine with no credential file in the repo."""
+    if os.getenv("SYMBIOSE_GEE_SA_KEY_JSON") or os.getenv("SYMBIOSE_GEE_SA_KEY_PATH"):
+        return
+    try:
+        table = st.secrets.get("gee_service_account")
+    except Exception:
+        return
+    if not table:
+        return
+    try:
+        os.environ["SYMBIOSE_GEE_SA_KEY_JSON"] = json.dumps(dict(table))
+    except Exception:
+        pass
+
+
+_load_gee_service_account_from_secrets()
+
 _DEFAULT_API_URL = os.getenv("SYMBIOSE_API_URL", "http://127.0.0.1:8000")
 _ensure_local_api(_DEFAULT_API_URL)
 
