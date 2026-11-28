@@ -206,6 +206,15 @@ def load_model() -> None:
         model = None
 
 
+def _ee_credentials_present() -> bool:
+    """Cheap pre-check so ee.Initialize (and its google.auth metadata lookup)
+    never runs on hosts with no credentials - that lookup can hang there."""
+    if os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
+        return True
+    cred_file = Path.home() / ".config" / "earthengine" / "credentials"
+    return cred_file.is_file()
+
+
 def initialize_earth_engine() -> None:
     """Initialize EE using credentials already authenticated in this Python environment."""
     global _gee_initialized, _gee_error
@@ -213,6 +222,12 @@ def initialize_earth_engine() -> None:
         return
     if ee is None:
         _gee_error = "earthengine-api is not installed. Run: python -m pip install earthengine-api"
+        raise RuntimeError(_gee_error)
+    if not _ee_credentials_present():
+        _gee_error = (
+            "No Earth Engine credentials on this host (no GOOGLE_APPLICATION_CREDENTIALS "
+            "and no ~/.config/earthengine/credentials). Instance running in precomputed cache mode."
+        )
         raise RuntimeError(_gee_error)
     try:
         ee.Initialize(project=GEE_PROJECT)
