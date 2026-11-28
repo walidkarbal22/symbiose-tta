@@ -80,16 +80,24 @@ st.markdown(
 )
 
 st.title("SYMBIOSE-TTA — V4")
-def _offline_label_enabled() -> bool:
+def _offline_label_enabled(api_base: str) -> bool:
+    """True when this instance can only serve precomputed results:
+    explicit flag (env or st.secrets), or the API answers but GEE is not live."""
     if os.getenv("SYMBIOSE_OFFLINE_LABEL") == "1":
         return True
     try:
-        return str(st.secrets.get("SYMBIOSE_OFFLINE_LABEL", "")) == "1"
+        if str(st.secrets.get("SYMBIOSE_OFFLINE_LABEL", "")) == "1":
+            return True
+    except Exception:
+        pass
+    try:
+        health = requests.get(f"{api_base}/gee/health", timeout=20).json()
+        return not bool(health.get("gee_ready"))
     except Exception:
         return False
 
 
-if _offline_label_enabled():
+if _offline_label_enabled(_DEFAULT_API_URL):
     st.warning(
         "PRÉCALCULÉ — NON LIVE : cette instance hébergée n'est pas connectée à Google Earth Engine. "
         "Les parcelles de démonstration affichent des résultats GEE réels enregistrés le 28/11/2026 (cache horodaté) ; "
