@@ -528,6 +528,15 @@ with map_tab:
             st.session_state[geo_key] = geometry
             st.session_state[prov_key] = provenance
             st.rerun()
+        except requests.HTTPError as exc:
+            api_detail = None
+            try:
+                body = exc.response.json() if exc.response is not None else None
+                if isinstance(body, dict):
+                    api_detail = body.get("detail")
+            except ValueError:
+                api_detail = None
+            error_message = f"{exc} — détail API : {api_detail}" if api_detail else str(exc)
         except (requests.RequestException, ValueError) as exc:
             error_message = str(exc)
 
