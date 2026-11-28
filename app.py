@@ -9,6 +9,10 @@ from typing import Any
 import folium
 import pandas as pd
 import requests
+
+_API_SESSION = requests.Session()
+_API_SESSION.trust_env = False  # never route localhost API calls through a proxy (Streamlit Cloud)
+
 import streamlit as st
 from folium.plugins import Draw
 from branca.element import Element
@@ -33,7 +37,7 @@ def _ensure_local_api(base_url: str) -> None:
     if not base_url.startswith("http://127.0.0.1") and not base_url.startswith("http://localhost"):
         return
     try:
-        requests.get(f"{base_url}/health", timeout=2)
+        _API_SESSION.get(f"{base_url}/health", timeout=2)
         return
     except requests.RequestException:
         pass
@@ -50,7 +54,7 @@ def _ensure_local_api(base_url: str) -> None:
     )
     for _ in range(90):
         try:
-            requests.get(f"{base_url}/health", timeout=2)
+            _API_SESSION.get(f"{base_url}/health", timeout=2)
             return
         except requests.RequestException:
             time.sleep(1)
@@ -91,7 +95,7 @@ def _offline_label_enabled(api_base: str) -> bool:
     except Exception:
         pass
     try:
-        health = requests.get(f"{api_base}/gee/health", timeout=20).json()
+        health = _API_SESSION.get(f"{api_base}/gee/health", timeout=20).json()
         return not bool(health.get("gee_ready"))
     except Exception:
         return False
@@ -121,8 +125,8 @@ with st.sidebar:
     st.code("Lon: -5.8 à -4.5\nLat: 34.7 à 35.5", language="text")
     if st.button("Vérifier les services", use_container_width=True):
         try:
-            api_health = requests.get(f"{api_base_url}/health", timeout=8).json()
-            gee_health = requests.get(f"{api_base_url}/gee/health", timeout=45).json()
+            api_health = _API_SESSION.get(f"{api_base_url}/health", timeout=8).json()
+            gee_health = _API_SESSION.get(f"{api_base_url}/gee/health", timeout=45).json()
             if api_health.get("model_loaded"):
                 st.success(
                     f"FastAPI & XGBoost prêts ({api_health.get('model_version', 'V4')} — "
@@ -427,7 +431,7 @@ with map_tab:
         prov_key = "symbiose_carbon_provenance" if is_carbon else "symbiose_monitor_provenance"
         error_message = None
         try:
-            response = requests.post(f"{api_base_url}{url}", json=payload, timeout=240)
+            response = _API_SESSION.post(f"{api_base_url}{url}", json=payload, timeout=240)
             response.raise_for_status()
             result = response.json()
             expected = "predicted_carbon_t_ha" if is_carbon else "mean_delta_ndvi"
@@ -835,7 +839,7 @@ with manual_tab:
         }
         with st.spinner("Calcul de la prédiction XGBoost V4..."):
             try:
-                response = requests.post(f"{api_base_url}/predict", json=payload, timeout=30)
+                response = _API_SESSION.post(f"{api_base_url}/predict", json=payload, timeout=30)
                 if response.ok:
                     manual_result = response.json()
                     st.success("Prédiction XGBoost V4 terminée.")
@@ -927,7 +931,7 @@ with scenarios_tab:
                             "baseline_rate_tC_ha_yr": sc_baseline_rate,
                             "tree_density_per_ha": sc_tree_density})
         try:
-            resp = requests.post(f"{api_base_url}/scenarios/evaluate", json=payload, timeout=30)
+            resp = _API_SESSION.post(f"{api_base_url}/scenarios/evaluate", json=payload, timeout=30)
             if not resp.ok:
                 raise ValueError(resp.json().get("detail", resp.text))
             st.session_state.symbiose_scenario_result = resp.json()
@@ -1016,7 +1020,7 @@ with info_tab:
 
     live_info: dict[str, Any] | None = None
     try:
-        resp = requests.get(f"{api_base_url}/model-info", timeout=5)
+        resp = _API_SESSION.get(f"{api_base_url}/model-info", timeout=5)
         if resp.ok:
             live_info = resp.json()
     except requests.RequestException:
@@ -1157,7 +1161,7 @@ with twin_tab:
 
         if st.button("Construire le jumeau numérique", use_container_width=True):
             try:
-                twin_resp = requests.post(
+                twin_resp = _API_SESSION.post(
                     f"{api_base_url}/twin/build",
                     json={"parcel_label": label_2, "geometry": geom_2, "carbon": carbon_2,
                           "monitor": monitor_2, "carbon_provenance": prov_c,
@@ -1213,7 +1217,7 @@ with twin_tab:
             st.markdown("#### 4. Simulateur de reforestation (aide à la décision)")
             if carbon_2 and st.button("Identifier les zones prioritaires", use_container_width=True):
                 try:
-                    ref_resp = requests.post(
+                    ref_resp = _API_SESSION.post(
                         f"{api_base_url}/reforestation/simulate",
                         json={"carbon": carbon_2, "monitor": monitor_2, "max_zones": 5},
                         timeout=60,
@@ -1235,7 +1239,7 @@ with twin_tab:
             st.markdown("#### 5. Marketplace carbone verte (CONCEPT)")
             if st.button("Générer la fiche projet concept", use_container_width=True):
                 try:
-                    sheet_resp = requests.post(
+                    sheet_resp = _API_SESSION.post(
                         f"{api_base_url}/marketplace/sheet",
                         json={"parcel_label": label_2, "twin": twin}, timeout=30,
                     )
@@ -1249,7 +1253,7 @@ with twin_tab:
             st.markdown("#### 6. Smart MRV (registre prototype)")
             if st.button("Générer le registre MRV", use_container_width=True):
                 try:
-                    mrv_resp = requests.post(
+                    mrv_resp = _API_SESSION.post(
                         f"{api_base_url}/mrv/record",
                         json={"parcel_label": label_2, "geometry": geom_2, "carbon": carbon_2,
                               "monitor": monitor_2, "carbon_provenance": prov_c,
