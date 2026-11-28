@@ -27,6 +27,7 @@ from demo_support import (
 )
 from pitch_charts import validation_chart, importance_chart
 from report_export import summary_csv, pixels_csv, pdf_report
+from hcp_context import all_parcels_context, HCP_SOURCE
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
@@ -302,6 +303,38 @@ with map_tab:
     elif any((st.session_state.get(field) or {}).get("origin") == "cache_gee" for field in
              ("symbiose_carbon_provenance", "symbiose_monitor_provenance")):
         st.warning("Mode cache : résultats GEE enregistrés précédemment, sans actualisation satellite.")
+
+    # ---- Contexte socio-territorial : statistiques officielles HCP (commune) ----
+    with st.expander("Contexte socio-territorial — Données HCP (pauvreté multidimensionnelle)", expanded=False):
+        st.caption(
+            f"**{HCP_SOURCE['label']}** — {HCP_SOURCE['publisher']}, « {HCP_SOURCE['name']} ». "
+            f"Unité : {HCP_SOURCE['unit']} · années de référence : 2014 et 2024. "
+            f"[Source officielle]({HCP_SOURCE['page_url']}) — provenance et méthode : `data/hcp/README.md`."
+        )
+        hcp_rows = []
+        for _pid, _ctx in all_parcels_context().items():
+            _label = PRESETS[_pid]['label'].split(' — ')[0]
+            for _c in _ctx["communes"]:
+                _m = _c["metrics"]
+                hcp_rows.append({
+                    "Parcelle (indicative)": _label,
+                    "Commune HCP": _c["commune_name"].replace("Commune de ", "").replace("Commune d'", ""),
+                    "Recouvrement": f"{_c['overlap_pct']:.0f} %",
+                    "Taux pauvreté 2014": f"{_m['poverty_rate_pct']['value_2014']:.1f} %",
+                    "Taux pauvreté 2024": f"{_m['poverty_rate_pct']['value_2024']:.1f} %",
+                    "Δ 2014→2024": f"{_m['poverty_rate_pct']['delta_2014_2024']:+.1f} pts",
+                    "MPI 2024": f"{_m['mpi']['value_2024']:.4f}",
+                    "Vulnérabilité 2024": f"{_m['vulnerability_rate_pct']['value_2024']:.1f} %",
+                })
+        st.dataframe(pd.DataFrame(hcp_rows), use_container_width=True, hide_index=True)
+        st.caption(
+            "Indicateur statistique communal publié par le HCP. Il décrit le contexte socio-territorial "
+            "des habitants de la commune et **non** les conditions socio-économiques des utilisateurs ou "
+            "propriétaires de la parcelle forestière — jamais une mesure de pauvreté par pixel. "
+            "Association parcelle ↔ commune : jointure spatiale documentée des rectangles indicatifs "
+            "(limites communales OpenStreetMap) ; chaque commune concernée est affichée séparément, "
+            "sans moyenne pondérée. Ces indicateurs ne sont pas des variables du modèle XGBoost V4."
+        )
 
     parcel_map = folium.Map(
         location=[35.1706, -5.2676],

@@ -1306,3 +1306,37 @@ def mrv_record(data: MRVInput) -> dict[str, Any]:
     return build_mrv_record(data.parcel_label, data.geometry, data.carbon, data.monitor,
                             data.carbon_provenance, data.monitor_provenance,
                             model_metadata=_V2_METADATA, calibration=_V2_CALIBRATION)
+
+
+class HcpContextInput(BaseModel):
+    preset_id: str | None = None
+    geometry: dict[str, Any] | None = None
+
+
+@app.post("/hcp/context")
+def hcp_context_endpoint(data: HcpContextInput) -> dict[str, Any]:
+    """Official HCP commune-level context (multidimensional poverty 2014/2024).
+
+    Scope: the documented preset parcels only. The parcel -> commune association
+    is a precomputed, documented spatial join (data/hcp/commune_mapping.json);
+    arbitrary geometries are refused rather than guessed.
+    """
+    from hcp_context import get_parcel_context, HCP_SOURCE
+    if not data.preset_id:
+        raise HTTPException(
+            status_code=400,
+            detail=("preset_id requis : l'association parcelle -> commune HCP est "
+                    "pré-calculée et documentée (data/hcp/commune_mapping.json) ; "
+                    "les géométries arbitraires ne sont pas associées automatiquement."),
+        )
+    ctx = get_parcel_context(data.preset_id)
+    if ctx is None:
+        raise HTTPException(status_code=404, detail=f"Aucune commune HCP associée à '{data.preset_id}'.")
+    return ctx
+
+
+@app.get("/hcp/source")
+def hcp_source() -> dict[str, Any]:
+    """Provenance of the official HCP dataset used by /hcp/context."""
+    from hcp_context import HCP_SOURCE
+    return HCP_SOURCE
