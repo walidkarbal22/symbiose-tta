@@ -10,6 +10,14 @@ Version cumulée : **Task 1** (carte carbone 300 m), **Task 2** (suivi NDVI Sent
 
 L'application est déployée gratuitement sur **https://symbiose-tta.streamlit.app/**. Sur cette instance, les identifiants Earth Engine ne sont pas configurés : l'application fonctionne en **mode PRÉCALCULÉ** et le bandeau correspondant est affiché en permanence. Les analyses des parcelles de démonstration y sont servies depuis le **cache de réponses GEE réelles** (`.live_cache/`, extractions authentiques du 28/11/2026 vers 00:03 UTC : Talassemtane 38,70 t C/ha, Bab Berred 6,84 t C/ha, Derdara 14,61 t C/ha). Aucun nombre n'y est présenté comme une nouvelle acquisition satellite. Pour des analyses GEE **en direct**, lancer l'application en local avec les identifiants du projet (section Installation).
 
+## Aperçu (instance hébergée, mode PRÉCALCULÉ)
+
+![Tableau de bord](docs/screenshot-dashboard.png)
+
+![Résultats de la parcelle Talassemtane](docs/screenshot-results.png)
+
+![Carte thermique carbone](docs/screenshot-heatmap.png)
+
 ## Fonctionnement du mode jury
 
 1. Dans **Parcelle sur la carte**, choisir **Talassemtane**, **Bab Berred** ou **Vallée de Derdara**, puis **Charger cette parcelle**.
