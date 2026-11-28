@@ -1,0 +1,610 @@
+{
+  "fixture_version": 1,
+  "synthetic": true,
+  "preset_id": "derdara",
+  "created_at_utc": "2026-11-23T22:51:31+00:00",
+  "comment": "SYNTHETIC FIXTURE. Never display as real satellite observation.",
+  "carbon": {
+    "model": "XGBoost V4 (hypothetical inputs, synthetic DEMO fixture)",
+    "model_version": "v4_gedi_meta3d",
+    "method": "SIMULATION SYNTHÉTIQUE — valeurs hypothétiques, sans extraction Google Earth Engine",
+    "extraction_mode": "300m_grid_sampling",
+    "area_ha": 445.02,
+    "imagery": {
+      "s2_collection": "Simulation (aucune scène extraite)",
+      "s2_summer_window": "2023",
+      "s2_winter_window": "2023",
+      "s2_summer_image_count": 0,
+      "s2_winter_image_count": 0,
+      "s1_collection": "Simulation",
+      "s1_orbit": "Simulation",
+      "s1_image_count": 0,
+      "terrain_dataset": "Hypothèses de démonstration",
+      "landcover_dataset": "Hypothèses de démonstration",
+      "climate_dataset": "Hypothèses de démonstration",
+      "sampling_scale_m": 300,
+      "sampled_pixel_count": 36
+    },
+    "mean_indicators": {
+      "NDVI_summer": 0.48266711831092834,
+      "NDVI_summer_std": 0.04999999701976776,
+      "NDVI_winter": 0.5700123310089111,
+      "NDVI_diff": -0.08734510838985443,
+      "NDRE_summer": 0.28999999165534973,
+      "NDWI_summer": -0.5499999523162842,
+      "NDMI_summer": 0.21999996900558472,
+      "NBR_summer": 0.44999995827674866,
+      "EVI_summer": 0.3799999952316284,
+      "VV": -8.5,
+      "VH": -14.799999237060547,
+      "VH_minus_VV": -6.3000006675720215,
+      "Elevation": 401.8289489746094,
+      "Elevation_std": 25.0,
+      "Slope": 9.0,
+      "Aspect_sin": 0.0,
+      "Aspect_cos": 1.0,
+      "Forest_Frac": 0.07999999076128006,
+      "Shrub_Frac": 0.06999999284744263,
+      "Grass_Frac": 0.07999999076128006,
+      "Crop_Frac": 0.7299999594688416,
+      "Bare_Frac": 0.03999999538064003,
+      "Temp_Annual": 14.5,
+      "Temp_Seasonality": 56.0,
+      "Precip_Annual": 920.0,
+      "Precip_Seasonality": 78.0,
+      "Meta_H_mean": 0.7999999523162842,
+      "Meta_H_std": 1.0999999046325684,
+      "Meta_H_p90": 2.5,
+      "Meta_Tree_Frac": 0.09999999403953552
+    },
+    "pixels": [
+      {
+        "lat": 35.11435,
+        "lon": -5.2987,
+        "predicted_carbon_t_ha": 11.8242
+      },
+      {
+        "lat": 35.11435,
+        "lon": -5.29534,
+        "predicted_carbon_t_ha": 12.0919
+      },
+      {
+        "lat": 35.11435,
+        "lon": -5.29198,
+        "predicted_carbon_t_ha": 12.1228
+      },
+      {
+        "lat": 35.11435,
+        "lon": -5.28862,
+        "predicted_carbon_t_ha": 12.2453
+      },
+      {
+        "lat": 35.11435,
+        "lon": -5.28526,
+        "predicted_carbon_t_ha": 12.2088
+      },
+      {
+        "lat": 35.11435,
+        "lon": -5.2819,
+        "predicted_carbon_t_ha": 11.9693
+      },
+      {
+        "lat": 35.11713,
+        "lon": -5.2987,
+        "predicted_carbon_t_ha": 12.1409
+      },
+      {
+        "lat": 35.11713,
+        "lon": -5.29534,
+        "predicted_carbon_t_ha": 12.2141
+      },
+      {
+        "lat": 35.11713,
+        "lon": -5.29198,
+        "predicted_carbon_t_ha": 12.2502
+      },
+      {
+        "lat": 35.11713,
+        "lon": -5.28862,
+        "predicted_carbon_t_ha": 12.1699
+      },
+      {
+        "lat": 35.11713,
+        "lon": -5.28526,
+        "predicted_carbon_t_ha": 12.0721
+      },
+      {
+        "lat": 35.11713,
+        "lon": -5.2819,
+        "predicted_carbon_t_ha": 11.8356
+      },
+      {
+        "lat": 35.11991,
+        "lon": -5.2987,
+        "predicted_carbon_t_ha": 12.1391
+      },
+      {
+        "lat": 35.11991,
+        "lon": -5.29534,
+        "predicted_carbon_t_ha": 12.1699
+      },
+      {
+        "lat": 35.11991,
+        "lon": -5.29198,
+        "predicted_carbon_t_ha": 11.925
+      },
+      {
+        "lat": 35.11991,
+        "lon": -5.28862,
+        "predicted_carbon_t_ha": 12.0601
+      },
+      {
+        "lat": 35.11991,
+        "lon": -5.28526,
+        "predicted_carbon_t_ha": 11.8476
+      },
+      {
+        "lat": 35.11991,
+        "lon": -5.2819,
+        "predicted_carbon_t_ha": 11.7587
+      },
+      {
+        "lat": 35.12269,
+        "lon": -5.2987,
+        "predicted_carbon_t_ha": 12.04
+      },
+      {
+        "lat": 35.12269,
+        "lon": -5.29534,
+        "predicted_carbon_t_ha": 11.7778
+      },
+      {
+        "lat": 35.12269,
+        "lon": -5.29198,
+        "predicted_carbon_t_ha": 12.0721
+      },
+      {
+        "lat": 35.12269,
+        "lon": -5.28862,
+        "predicted_carbon_t_ha": 11.5878
+      },
+      {
+        "lat": 35.12269,
+        "lon": -5.28526,
+        "predicted_carbon_t_ha": 12.0756
+      },
+      {
+        "lat": 35.12269,
+        "lon": -5.2819,
+        "predicted_carbon_t_ha": 12.234
+      },
+      {
+        "lat": 35.12547,
+        "lon": -5.2987,
+        "predicted_carbon_t_ha": 11.886
+      },
+      {
+        "lat": 35.12547,
+        "lon": -5.29534,
+        "predicted_carbon_t_ha": 11.9693
+      },
+      {
+        "lat": 35.12547,
+        "lon": -5.29198,
+        "predicted_carbon_t_ha": 11.9621
+      },
+      {
+        "lat": 35.12547,
+        "lon": -5.28862,
+        "predicted_carbon_t_ha": 12.1532
+      },
+      {
+        "lat": 35.12547,
+        "lon": -5.28526,
+        "predicted_carbon_t_ha": 12.181
+      },
+      {
+        "lat": 35.12547,
+        "lon": -5.2819,
+        "predicted_carbon_t_ha": 12.2141
+      },
+      {
+        "lat": 35.12825,
+        "lon": -5.2987,
+        "predicted_carbon_t_ha": 12.3001
+      },
+      {
+        "lat": 35.12825,
+        "lon": -5.29534,
+        "predicted_carbon_t_ha": 12.0919
+      },
+      {
+        "lat": 35.12825,
+        "lon": -5.29198,
+        "predicted_carbon_t_ha": 12.1428
+      },
+      {
+        "lat": 35.12825,
+        "lon": -5.28862,
+        "predicted_carbon_t_ha": 12.0897
+      },
+      {
+        "lat": 35.12825,
+        "lon": -5.28526,
+        "predicted_carbon_t_ha": 12.2403
+      },
+      {
+        "lat": 35.12825,
+        "lon": -5.2819,
+        "predicted_carbon_t_ha": 12.1285
+      }
+    ],
+    "heatmap": {
+      "point_count": 36,
+      "display_cap": 1200,
+      "is_downsampled": false,
+      "available": true,
+      "note": "Points synthétiques pour la démonstration, pas pixels GEE."
+    },
+    "predicted_carbon_t_ha": 12.06089,
+    "median_pixel_carbon_t_ha": 12.09192943572998,
+    "spatial_p10_carbon_t_ha": 11.82993459701538,
+    "spatial_p90_carbon_t_ha": 12.237167835235596,
+    "spatial_std_carbon_t_ha": 0.16323028198875464,
+    "estimated_carbon_stock_t": 5367.36061,
+    "co2_stock_equivalent_t": 19680.32225,
+    "units": {
+      "carbon_density": "t C/ha",
+      "carbon_stock": "t C",
+      "co2_stock_equivalent": "t CO2e"
+    },
+    "caveats": [
+      "Simulation synthétique, et non des observations GEE.",
+      "Stock hypothétique à partir d'entrées simulées et du modèle V4 authentique.",
+      "Cible NASA GEDI L4B (2019-2023, carbone aérien); pas une mesure terrain ni crédit carbone certifié.",
+      "P10-P90 mesurent la dispersion des 36 valeurs simulées, pas un intervalle de confiance."
+    ]
+  },
+  "monitor": {
+    "method": "SIMULATION SYNTHÉTIQUE des indices NDVI 2019-2024 — pas Google Earth Engine",
+    "area_ha": 445.02,
+    "analysis_years": [
+      2019,
+      2024
+    ],
+    "summer_window": "juin-septembre (simulation)",
+    "s2_collection": "Simulation — aucun satellite consulté",
+    "s2_image_counts": {
+      "2019": 0,
+      "2024": 0
+    },
+    "s2_scene_cloud_filter_pct_lt": 60,
+    "scl_masked": false,
+    "min_clear_observations_per_10m_pixel": 0,
+    "min_clear_subpixel_fraction_per_300m_cell": 0,
+    "grid": "36 points de démonstration synthétiques dans le rectangle illustratif",
+    "delta_threshold": 0.1,
+    "extraction_mode": "300m_grid_sampling",
+    "sampled_grid_count": 36,
+    "valid_pixel_count": 36,
+    "invalid_pixel_count": 0,
+    "valid_coverage_pct": 100.0,
+    "mean_ndvi_2019": 0.47797,
+    "mean_ndvi_2024": 0.52075,
+    "mean_delta_ndvi": 0.04278,
+    "counts": {
+      "degradation_potentielle": 2,
+      "stable": 25,
+      "reverdissement_potentiel": 9
+    },
+    "percentages": {
+      "degradation_potentielle": 5.56,
+      "stable": 69.44,
+      "reverdissement_potentiel": 25.0
+    },
+    "alert": {
+      "code": "REVERDISSEMENT_POTENTIEL",
+      "label": "Hausse de végétation détectée (à vérifier)"
+    },
+    "pixels": [
+      {
+        "ndvi_2019": 0.48,
+        "ndvi_2024": 0.62,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.2987,
+        "lat": 35.11435
+      },
+      {
+        "ndvi_2019": 0.46588,
+        "ndvi_2024": 0.48588,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29534,
+        "lat": 35.11435
+      },
+      {
+        "ndvi_2019": 0.4567,
+        "ndvi_2024": 0.4767,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29198,
+        "lat": 35.11435
+      },
+      {
+        "ndvi_2019": 0.45565,
+        "ndvi_2024": 0.47565,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28862,
+        "lat": 35.11435
+      },
+      {
+        "ndvi_2019": 0.46311,
+        "ndvi_2024": 0.60311,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.28526,
+        "lat": 35.11435
+      },
+      {
+        "ndvi_2019": 0.47647,
+        "ndvi_2024": 0.49647,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2819,
+        "lat": 35.11435
+      },
+      {
+        "ndvi_2019": 0.49106,
+        "ndvi_2024": 0.51106,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2987,
+        "lat": 35.11713
+      },
+      {
+        "ndvi_2019": 0.50179,
+        "ndvi_2024": 0.52179,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29534,
+        "lat": 35.11713
+      },
+      {
+        "ndvi_2019": 0.5049,
+        "ndvi_2024": 0.6449,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.29198,
+        "lat": 35.11713
+      },
+      {
+        "ndvi_2019": 0.49932,
+        "ndvi_2024": 0.51932,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28862,
+        "lat": 35.11713
+      },
+      {
+        "ndvi_2019": 0.48699,
+        "ndvi_2024": 0.50699,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28526,
+        "lat": 35.11713
+      },
+      {
+        "ndvi_2019": 0.47221,
+        "ndvi_2024": 0.49221,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2819,
+        "lat": 35.11713
+      },
+      {
+        "ndvi_2019": 0.46016,
+        "ndvi_2024": 0.60016,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.2987,
+        "lat": 35.11991
+      },
+      {
+        "ndvi_2019": 0.45504,
+        "ndvi_2024": 0.34504,
+        "delta_ndvi": -0.11,
+        "class": "degradation_potentielle",
+        "lon": -5.29534,
+        "lat": 35.11991
+      },
+      {
+        "ndvi_2019": 0.45864,
+        "ndvi_2024": 0.47864,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29198,
+        "lat": 35.11991
+      },
+      {
+        "ndvi_2019": 0.4697,
+        "ndvi_2024": 0.4897,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28862,
+        "lat": 35.11991
+      },
+      {
+        "ndvi_2019": 0.48436,
+        "ndvi_2024": 0.62436,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.28526,
+        "lat": 35.11991
+      },
+      {
+        "ndvi_2019": 0.4975,
+        "ndvi_2024": 0.5175,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2819,
+        "lat": 35.11991
+      },
+      {
+        "ndvi_2019": 0.50452,
+        "ndvi_2024": 0.52452,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2987,
+        "lat": 35.12269
+      },
+      {
+        "ndvi_2019": 0.50298,
+        "ndvi_2024": 0.52298,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29534,
+        "lat": 35.12269
+      },
+      {
+        "ndvi_2019": 0.49341,
+        "ndvi_2024": 0.63341,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.29198,
+        "lat": 35.12269
+      },
+      {
+        "ndvi_2019": 0.47916,
+        "ndvi_2024": 0.49916,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28862,
+        "lat": 35.12269
+      },
+      {
+        "ndvi_2019": 0.4652,
+        "ndvi_2024": 0.4852,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28526,
+        "lat": 35.12269
+      },
+      {
+        "ndvi_2019": 0.45641,
+        "ndvi_2024": 0.47641,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2819,
+        "lat": 35.12269
+      },
+      {
+        "ndvi_2019": 0.45586,
+        "ndvi_2024": 0.59586,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.2987,
+        "lat": 35.12547
+      },
+      {
+        "ndvi_2019": 0.46374,
+        "ndvi_2024": 0.48374,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29534,
+        "lat": 35.12547
+      },
+      {
+        "ndvi_2019": 0.47731,
+        "ndvi_2024": 0.36731,
+        "delta_ndvi": -0.11,
+        "class": "degradation_potentielle",
+        "lon": -5.29198,
+        "lat": 35.12547
+      },
+      {
+        "ndvi_2019": 0.49181,
+        "ndvi_2024": 0.51181,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28862,
+        "lat": 35.12547
+      },
+      {
+        "ndvi_2019": 0.50219,
+        "ndvi_2024": 0.64219,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.28526,
+        "lat": 35.12547
+      },
+      {
+        "ndvi_2019": 0.50482,
+        "ndvi_2024": 0.52482,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2819,
+        "lat": 35.12547
+      },
+      {
+        "ndvi_2019": 0.49877,
+        "ndvi_2024": 0.51877,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2987,
+        "lat": 35.12825
+      },
+      {
+        "ndvi_2019": 0.48617,
+        "ndvi_2024": 0.50617,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.29534,
+        "lat": 35.12825
+      },
+      {
+        "ndvi_2019": 0.47142,
+        "ndvi_2024": 0.61142,
+        "delta_ndvi": 0.14,
+        "class": "reverdissement_potentiel",
+        "lon": -5.29198,
+        "lat": 35.12825
+      },
+      {
+        "ndvi_2019": 0.45966,
+        "ndvi_2024": 0.47966,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28862,
+        "lat": 35.12825
+      },
+      {
+        "ndvi_2019": 0.45501,
+        "ndvi_2024": 0.47501,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.28526,
+        "lat": 35.12825
+      },
+      {
+        "ndvi_2019": 0.45908,
+        "ndvi_2024": 0.47908,
+        "delta_ndvi": 0.02,
+        "class": "stable",
+        "lon": -5.2819,
+        "lat": 35.12825
+      }
+    ],
+    "map": {
+      "point_count": 36,
+      "display_cap": 1200,
+      "is_downsampled": false
+    },
+    "caveats": [
+      "Simulation synthétique : classes et NDVI fictifs, sans extraction GEE.",
+      "Un indicateur NDVI ne démontre ni déforestation, ni reboisement, ni changement de carbone.",
+      "Seuils exploratoires non calibrés."
+    ]
+  }
+}

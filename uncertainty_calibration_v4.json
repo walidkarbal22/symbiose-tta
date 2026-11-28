@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.1",
+  "model_version": "v4_gedi_meta3d",
+  "method": "spatial_oof_scaled_residual_quantiles_block_balanced",
+  "interval": "P10-P90",
+  "q10": -6.97,
+  "q90": 7.4888,
+  "lower_formula": "max(0, yhat + z10*s(yhat))",
+  "upper_formula": "max(0, yhat + z90*s(yhat))",
+  "provisional": false,
+  "calibration_status": "oof_empirical_calibration_reconstructed_table",
+  "coverage_validated": true,
+  "n_oof": 6216,
+  "n_spatial_blocks": 44,
+  "block_size_km": 15.0,
+  "target_unit": "t C/ha (aboveground, NASA GEDI L4B V2, AGBC = 0.47 x AGBD)",
+  "calibration_date": "2026-11-27",
+  "coverage": {
+    "oof_calibration_coverage": 0.8477,
+    "independent_outer_test_coverage": 0.8248,
+    "coverage_ci95_block_bootstrap": [
+      0.8043,
+      0.8433
+    ],
+    "coverage_by_prediction_density": {
+      "low": {
+        "coverage": 0.8672779922779923,
+        "n": 2072,
+        "mean_width": 6.223806377939165
+      },
+      "mid": {
+        "coverage": 0.8074324324324325,
+        "n": 2072,
+        "mean_width": 12.048920926807815
+      },
+      "high": {
+        "coverage": 0.7997104247104247,
+        "n": 2072,
+        "mean_width": 23.069178553887046
+      }
+    },
+    "acceptance_rule_fixed_before_results": "CI95 of independent coverage within [0.75, 0.85]",
+    "validation_method": "nested_spatial_block_cv"
+  },
+  "validation_replica_metrics": {
+    "r2": 0.6634032373286672,
+    "rmse": 6.224887217229451,
+    "mae": 4.192139727829954
+  },
+  "provenance": {
+    "training_table": "RECONSTRUCTED from Earth Engine on 2026-11-27 (GEDI L4B V2 asset LARSE/GEDI/GEDI04_B_002 + 30 features at 1 km, 6216 rows, mean target 13.5123 t C/ha equal to the model base_score); the original archived table was not found",
+    "oof_file": "oof_predictions_v4_reconstructed.csv",
+    "oof_sha256": "6807e9e7d0b54e16248f7cc3f8ac7746e3767292882dcc1c9822d32848da155a",
+    "model_sha256": "eed0609345bb26db5ef609ceeb57328cb76bba0a7721d1d9f10173d07852ed6e",
+    "created_at": "2026-11-27T23:20:09+00:00"
+  },
+  "note": "Quantiles q10/q90 des résidus out-of-fold spatiaux (pondération équilibrée par bloc de 15 km), calculés sur une table d'entraînement reconstruite. La couverture indépendante vient d'un nested spatial block CV (blocs de test jamais utilisés ni pour l'entraînement ni pour la calibration), avec IC95 par block bootstrap. Critère d'acceptation (fixé avant les résultats : IC95 de la couverture indépendante dans [0,75 ; 0,85]) satisfait : couverture indépendante 82,48 % (IC95 80,4-84,3 %), valable dans le domaine d'étude (Rif) uniquement. Variante à largeur proportionnelle à la densité prédite (s = max(1, a + b*prediction)) retenue après que la variante à largeur constante a montré une couverture irrégulière selon la densité (surcouverture en basse densité, sous-couverture en haute densité) ; celle-ci est conservée dans constant_width_baseline. Ce n'est pas une garantie statistique à l'échelle d'une parcelle isolée.",
+  "constant_width_baseline": {
+    "q10": -6.97,
+    "q90": 7.4888,
+    "coverage": {
+      "oof_calibration_coverage": 0.8226,
+      "independent_outer_test_coverage": 0.8327,
+      "coverage_ci95_block_bootstrap": [
+        0.7902,
+        0.8705
+      ],
+      "mean_block_coverage": 0.8075,
+      "n_test_blocks": 44,
+      "coverage_by_prediction_density": {
+        "low": {
+          "coverage": 0.9831081081081081,
+          "mae": 1.7523970332672338,
+          "n": 2072,
+          "mean_width": 12.459992430197568
+        },
+        "mid": {
+          "coverage": 0.888030888030888,
+          "mae": 3.8091382282983846,
+          "n": 2072,
+          "mean_width": 15.102441835994117
+        },
+        "high": {
+          "coverage": 0.6269305019305019,
+          "mae": 7.014883921924246,
+          "n": 2072,
+          "mean_width": 15.061899280067363
+        }
+      },
+      "acceptance_rule_fixed_before_results": "CI95 of independent coverage within [0.75, 0.85]",
+      "validation_method": "nested_spatial_block_cv"
+    },
+    "coverage_validated": false
+  },
+  "scale": {
+    "a": 0.575024,
+    "b": 0.266686,
+    "z10": -1.6556,
+    "z90": 1.8172,
+    "formula": "s(yhat)=max(1, a + b*yhat); L=max(0,yhat+zq10*s); U=max(0,yhat+zq90*s)"
+  }
+}

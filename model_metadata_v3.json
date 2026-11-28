@@ -1,0 +1,84 @@
+{
+  "model_type": "XGBRegressor",
+  "model_version": "v3_300m_climate_rededge",
+  "model_file": "symbiose_xgb_model_v3.json",
+  "log1p_target": false,
+  "features": [
+    "NDVI_summer",
+    "NDVI_summer_std",
+    "NDVI_winter",
+    "NDVI_diff",
+    "NDRE_summer",
+    "NDWI_summer",
+    "NDMI_summer",
+    "NBR_summer",
+    "EVI_summer",
+    "VV",
+    "VH",
+    "VH_minus_VV",
+    "Elevation",
+    "Elevation_std",
+    "Slope",
+    "Aspect_sin",
+    "Aspect_cos",
+    "Forest_Frac",
+    "Shrub_Frac",
+    "Grass_Frac",
+    "Crop_Frac",
+    "Bare_Frac",
+    "Temp_Annual",
+    "Temp_Seasonality",
+    "Precip_Annual",
+    "Precip_Seasonality"
+  ],
+  "target": "Target_Carbon",
+  "target_unit": "tonnes of carbon per hectare (t C/ha)",
+  "spatial_resolution_m": 300,
+  "valid_rows": 34562,
+  "spatial_blocks": 50,
+  "metrics": {
+    "r2": 0.45539426803588867,
+    "rmse_t_C_per_ha": 10.005858803130474,
+    "mae_t_C_per_ha": 7.367335319519043,
+    "fold_r2_mean": 0.4380874752998352,
+    "fold_r2_std": 0.0584225302756852
+  },
+  "benchmark": {
+    "RandomForest_V3": {
+      "r2": 0.4474031925201416,
+      "rmse_t_C_per_ha": 10.079000461612043,
+      "mae_t_C_per_ha": 7.4559783935546875,
+      "fold_r2_mean": 0.42969971895217896,
+      "fold_r2_std": 0.061329297911586464
+    },
+    "XGBoost_V3": {
+      "r2": 0.45539426803588867,
+      "rmse_t_C_per_ha": 10.005858803130474,
+      "mae_t_C_per_ha": 7.367335319519043,
+      "fold_r2_mean": 0.4380874752998352,
+      "fold_r2_std": 0.0584225302756852
+    },
+    "XGBoost_V3_LogTarget": {
+      "r2": 0.3862689733505249,
+      "rmse_t_C_per_ha": 10.621902193740013,
+      "mae_t_C_per_ha": 7.639306545257568,
+      "fold_r2_mean": 0.3690442681312561,
+      "fold_r2_std": 0.0667147056490559
+    },
+    "HistGB_V3": {
+      "r2": 0.4491569399833679,
+      "rmse_t_C_per_ha": 10.062993955631406,
+      "mae_t_C_per_ha": 7.428491592407227,
+      "fold_r2_mean": 0.43168686628341674,
+      "fold_r2_std": 0.06001006334047193
+    },
+    "Ensemble_XGB+HistGB_V3": {
+      "r2": 0.4563785791397095,
+      "rmse_t_C_per_ha": 9.996812312366949,
+      "mae_t_C_per_ha": 7.367841720581055,
+      "fold_r2_mean": 0.43919395208358764,
+      "fold_r2_std": 0.05844614187759212
+    }
+  },
+  "validation_method": "5-fold Spatial Block GroupKFold (~15km blocks; coordinates excluded from features)"
+}

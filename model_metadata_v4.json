@@ -1,0 +1,136 @@
+{
+  "model_type": "XGBRegressor",
+  "model_version": "v4_gedi_meta3d",
+  "model_file": "symbiose_xgb_model_v4.json",
+  "log1p_target": false,
+  "target": "GEDI_Carbon_t_ha",
+  "target_source": "NASA GEDI L4B V2 (2019-04 à 2021-08, AGBC = 0.47 x AGBD, QF=2, SE<=15, NS>=20)",
+  "target_unit": "tonnes of carbon per hectare (t C/ha, aboveground)",
+  "training_resolution_m": 1000,
+  "spatial_resolution_m": 300,
+  "disaggregation_note": "Trained on native 1 km NASA GEDI L4B LiDAR grid; disaggregated to 300 m parcel grid via Sentinel-2/S1/SRTM/WorldCover/Meta 3D.",
+  "valid_rows": 6216,
+  "spatial_blocks": 51,
+  "features": [
+    "NDVI_summer",
+    "NDVI_summer_std",
+    "NDVI_winter",
+    "NDVI_diff",
+    "NDRE_summer",
+    "NDWI_summer",
+    "NDMI_summer",
+    "NBR_summer",
+    "EVI_summer",
+    "VV",
+    "VH",
+    "VH_minus_VV",
+    "Elevation",
+    "Elevation_std",
+    "Slope",
+    "Aspect_sin",
+    "Aspect_cos",
+    "Forest_Frac",
+    "Shrub_Frac",
+    "Grass_Frac",
+    "Crop_Frac",
+    "Bare_Frac",
+    "Temp_Annual",
+    "Temp_Seasonality",
+    "Precip_Annual",
+    "Precip_Seasonality",
+    "Meta_H_mean",
+    "Meta_H_std",
+    "Meta_H_p90",
+    "Meta_Tree_Frac"
+  ],
+  "metrics": {
+    "r2": 0.7151560135094337,
+    "rmse_t_C_per_ha": 5.726378473331259,
+    "mae_t_C_per_ha": 3.859472825262034,
+    "fold_r2_mean": 0.7099005341529846,
+    "fold_r2_std": 0.026181758640497734
+  },
+  "benchmark": {
+    "RandomForest_V4": {
+      "r2": 0.7003940592059277,
+      "rmse_t_C_per_ha": 5.872888168990659,
+      "mae_t_C_per_ha": 3.9514882064136296,
+      "fold_r2_mean": 0.6959814036935109,
+      "fold_r2_std": 0.030193348840369442
+    },
+    "XGBoost_V4": {
+      "r2": 0.7151560135094337,
+      "rmse_t_C_per_ha": 5.726378473331259,
+      "mae_t_C_per_ha": 3.859472825262034,
+      "fold_r2_mean": 0.7099005341529846,
+      "fold_r2_std": 0.026181758640497734
+    },
+    "XGBoost_V4_LogTarget": {
+      "r2": 0.7052519007738488,
+      "rmse_t_C_per_ha": 5.825081785955538,
+      "mae_t_C_per_ha": 3.827964018559877,
+      "fold_r2_mean": 0.703724479675293,
+      "fold_r2_std": 0.04005337329595931
+    },
+    "HistGB_V4": {
+      "r2": 0.7046167609148897,
+      "rmse_t_C_per_ha": 5.831354516254947,
+      "mae_t_C_per_ha": 3.909818707977657,
+      "fold_r2_mean": 0.6992208681694236,
+      "fold_r2_std": 0.02893379306230237
+    },
+    "Ensemble_XGB+HistGB_V4": {
+      "r2": 0.7136401726944154,
+      "rmse_t_C_per_ha": 5.741595154905672,
+      "mae_t_C_per_ha": 3.8643018435231524,
+      "fold_r2_mean": 0.7084944871794627,
+      "fold_r2_std": 0.02722095826395588
+    }
+  },
+  "ablation_study": {
+    "v3_wcmc_2010_26f": {
+      "r2": 0.4554,
+      "rmse": 10.01,
+      "mae": 7.37,
+      "n": 34562
+    },
+    "v4a_wcmc_2010_meta3d": {
+      "r2": 0.4749,
+      "rmse": 9.82,
+      "mae": 7.2,
+      "n": 34562
+    },
+    "v4b_gedi_clean_26f": {
+      "r2": 0.6946,
+      "rmse": 5.93,
+      "mae": 4.0,
+      "n": 6216
+    },
+    "v4_prod_gedi_meta3d_30f": {
+      "r2": 0.7151560135094337,
+      "rmse": 5.726378473331259,
+      "mae": 3.859472825262034,
+      "n": 6216
+    },
+    "v4_exp_gedi_meta_eth_33f_excluded_circularity": {
+      "r2": 0.7317,
+      "rmse": 5.56,
+      "mae": 3.75,
+      "n": 6216
+    }
+  },
+  "validation_method": "5-fold Spatial Block GroupKFold (~15km blocks; coordinates excluded from features; zero GEDI circularity)",
+  "target_citation": {
+    "product": "GEDI L4B Gridded Aboveground Biomass Density, Version 2",
+    "asset": "LARSE/GEDI/GEDI04_B_002",
+    "period": "2019-04-18 to 2021-08-04",
+    "doi": "10.3334/ORNLDAAC/2056",
+    "band": "MU",
+    "native_unit": "Mg/ha",
+    "native_resolution_m": 1000,
+    "carbon_fraction": 0.47,
+    "carbon_fraction_source": "IPCC 2006 Vol.4 Ch.4 Table 4.3 (Tier 1 default)",
+    "verified_in_earth_engine": "2026-11-27",
+    "note": "Training pipeline not archived; asset verified as the only L4B in Earth Engine. V2.1 (DOI 10.3334/ORNLDAAC/2299) is not in the EE catalog."
+  }
+}
