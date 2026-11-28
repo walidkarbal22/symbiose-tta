@@ -31,27 +31,47 @@ from report_export import summary_csv, pixels_csv, pdf_report
 PROJECT_DIR = Path(__file__).resolve().parent
 
 
+_API_DIAG: dict = {}
+
+
 def _ensure_local_api(base_url: str) -> None:
     """Single-service hosting (HF Spaces, Streamlit Cloud, Render): spawn the
     FastAPI backend next to Streamlit when it is not already reachable."""
     if not base_url.startswith("http://127.0.0.1") and not base_url.startswith("http://localhost"):
         return
-    try:
-        _API_SESSION.get(f"{base_url}/health", timeout=2)
-        return
-    except requests.RequestException:
-        pass
+    import socket
     import sys
     import threading
     import time
 
+    port = int(base_url.rsplit(":", 1)[-1])
+    try:
+        r = _API_SESSION.get(f"{base_url}/health", timeout=2)
+        _API_DIAG["initial_health"] = r.status_code
+        return
+    except requests.RequestException as exc:
+        _API_DIAG["initial_health_error"] = f"{type(exc).__name__}: {exc}"
+    sock = socket.socket()
+    sock.settimeout(3)
+    try:
+        sock.connect(("127.0.0.1", port))
+        _API_DIAG["port_open"] = True
+    except OSError as exc:
+        _API_DIAG["port_open"] = False
+        _API_DIAG["port_error"] = str(exc)
+    finally:
+        sock.close()
+
     def _serve() -> None:
         try:
+            _API_DIAG["thread"] = "importing"
             import uvicorn
             from api import app as _api_app
-            uvicorn.run(_api_app, host="127.0.0.1", port=int(base_url.rsplit(":", 1)[-1]), log_level="info")
+            _API_DIAG["thread"] = "serving"
+            uvicorn.run(_api_app, host="127.0.0.1", port=port, log_level="warning")
         except Exception:
             import traceback
+            _API_DIAG["thread_error"] = traceback.format_exc()[-1500:]
             print("[symbiose] in-process API thread failed:", file=sys.stderr)
             traceback.print_exc()
 
@@ -59,14 +79,19 @@ def _ensure_local_api(base_url: str) -> None:
     for _ in range(90):
         try:
             _API_SESSION.get(f"{base_url}/health", timeout=2)
+            _API_DIAG["final"] = "healthy"
             return
-        except requests.RequestException:
+        except requests.RequestException as exc:
+            _API_DIAG["final_error"] = f"{type(exc).__name__}"
             time.sleep(1)
     print("[symbiose] local API did not become healthy within 90s", file=sys.stderr)
 
 
 _DEFAULT_API_URL = os.getenv("SYMBIOSE_API_URL", "http://127.0.0.1:8000")
 _ensure_local_api(_DEFAULT_API_URL)
+if st.query_params.get("debug") == "1":
+    st.sidebar.caption("diag")
+    st.sidebar.json(_API_DIAG)
 
 st.set_page_config(
     page_title="SYMBIOSE-TTA | Carbon Estimator V4",
