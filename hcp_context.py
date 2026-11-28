@@ -108,3 +108,107 @@ def get_parcel_context(preset_id: str) -> dict[str, Any] | None:
 
 def all_parcels_context() -> dict[str, dict[str, Any]]:
     return {pid: ctx for pid in resolve_parcel_communes() if (ctx := get_parcel_context(pid))}
+
+
+# ---------------------------------------------------------------------------
+# Dynamic spatial join: any drawn/loaded parcel -> overlapping HCP communes
+# ---------------------------------------------------------------------------
+BOUNDARIES_PATH = HERE / "data" / "hcp" / "processed" / "osm_communes_study_zone.geojson"
+PROVENANCE_PATH = HERE / "data" / "hcp" / "osm_boundaries_provenance.json"
+
+MIN_OVERLAP_PCT = 1.0  # ignore slivers below 1% of the parcel area
+
+
+@lru_cache(maxsize=1)
+def load_commune_boundaries() -> list[dict[str, Any]]:
+    """OSM commune polygons covering the study zone (see osm_boundaries_provenance.json)."""
+    from shapely.geometry import shape
+
+    fc = json.loads(BOUNDARIES_PATH.read_text(encoding="utf-8"))
+    out = []
+    for f in fc["features"]:
+        geom = shape(f["geometry"])
+        if not geom.is_valid:
+            geom = geom.buffer(0)
+        out.append({
+            "commune_code": f["properties"]["commune_code"],
+            "commune_name": f["properties"]["commune_name"],
+            "geometry": geom,
+        })
+    return out
+
+
+def boundary_coverage() -> dict[str, int]:
+    """How many study-zone HCP communes have an OSM boundary (documented coverage)."""
+    report = json.loads(PROVENANCE_PATH.read_text(encoding="utf-8"))
+    return {"matched": len(report["matched"]), "unmatched": len(report["unmatched"])}
+
+
+def join_parcel_to_communes(geometry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Real spatial join of an arbitrary parcel polygon against OSM commune boundaries.
+
+    Returns one entry per overlapped commune (>= MIN_OVERLAP_PCT of the parcel
+    area), sorted by descending overlap. Never averaged; each commune separate.
+    """
+    from shapely.geometry import shape
+
+    parcel = shape(geometry)
+    if not parcel.is_valid:
+        parcel = parcel.buffer(0)
+    area = parcel.area
+    if area <= 0:
+        return []
+    centroid = parcel.representative_point()
+    rows = []
+    for comm in load_commune_boundaries():
+        geom = comm["geometry"]
+        if not geom.bounds[0] <= parcel.bounds[2] or not geom.bounds[2] >= parcel.bounds[0]:
+            continue
+        if not (geom.bounds[1] <= parcel.bounds[3] and geom.bounds[3] >= parcel.bounds[1]):
+            continue
+        if not geom.intersects(parcel):
+            continue
+        share = geom.intersection(parcel).area / area * 100.0
+        if share < MIN_OVERLAP_PCT:
+            continue
+        rows.append({
+            "commune_code": comm["commune_code"],
+            "commune_name": comm["commune_name"],
+            "overlap_pct": round(share, 1),
+            "centroid_inside": bool(geom.covers(centroid)),
+        })
+    rows.sort(key=lambda r: r["overlap_pct"], reverse=True)
+    return rows
+
+
+def get_parcel_context_dynamic(geometry: dict[str, Any]) -> dict[str, Any]:
+    """HCP context for ANY parcel geometry (drawn or preset), dynamic spatial join.
+
+    Honesty rules: commune-level official statistics only; every overlapped
+    commune reported separately; uncovered area (outside available OSM
+    boundaries) stated explicitly; an overlapped commune without an HCP row
+    would be reported as such (boundaries are fetched per HCP commune, so a
+    match always has a row).
+    """
+    communes = join_parcel_to_communes(geometry)
+    covered = round(sum(c["overlap_pct"] for c in communes), 1)
+    enriched = []
+    for c in communes:
+        ind = get_hcp_commune_indicators(c["commune_code"])
+        enriched.append({**c, "indicators": ind, "hcp_row_available": ind is not None})
+    cov = boundary_coverage()
+    return {
+        "mode": "dynamic_spatial_join",
+        "label": HCP_SOURCE["label"],
+        "source": HCP_SOURCE,
+        "communes": enriched,
+        "covered_pct": min(covered, 100.0),
+        "uncovered_pct": max(0.0, round(100.0 - covered, 1)),
+        "boundary_coverage": cov,
+        "notes": [
+            "Jointure spatiale dynamique : parcelle x limites communales OpenStreetMap (ODbL), "
+            "recouvrement surfacique reel; chaque commune est affichee separement, jamais moyennee.",
+            f"Couverture des limites OSM : {cov['matched']} communes de la zone avec limite "
+            f"disponible, {cov['unmatched']} sans limite OSM (lacune OpenStreetMap documentee).",
+        ],
+    }

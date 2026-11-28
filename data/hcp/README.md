@@ -38,3 +38,16 @@ Voir `commune_mapping.json` : jointure spatiale des rectangles **indicatifs** de
 pip install xlrd
 python scripts/extract_hcp_poverty.py
 ```
+
+## Jointure spatiale dynamique (parcelles arbitraires)
+
+Depuis le 28/11/2026, toute parcelle dessinée ou chargée dans l'app est croisée **en temps réel** avec les limites communales (`hcp_context.get_parcel_context_dynamic`) :
+
+- **Limites :** `processed/osm_communes_study_zone.geojson` — polygones communaux OpenStreetMap (Nominatim, licence ODbL), collectés par `scripts/fetch_osm_commune_boundaries.py` (passage 1) et `scripts/fetch_osm_commune_boundaries_pass2.py` (passage 2 sans viewbox pour les communes côtières).
+- **Couverture :** **59 communes de la zone d'étude avec limite OSM disponible, 102 sans** (lacune de couverture OpenStreetMap des communes rurales marocaines — documentée, commune par commune, dans `osm_boundaries_provenance.json`). Une partie de parcelle hors des limites disponibles est comptée comme `uncovered_pct` et signalée explicitement : **aucune commune n'est jamais devinée**.
+- **Garde-fou :** tout polygone de taille régionale (> 1 500 km²) est rejeté — régression réelle détectée : Nominatim renvoyait la **région TTA entière** (16 849 km²) pour « Commune de Tétouan » ; le polygone a été rejeté et la commune repassée en « unmatched » (voir `osm_boundaries_provenance.json`, `rejected_implausible_geometry`).
+- **Présentation :** chaque commune est affichée séparément avec sa part de recouvrement surfacique et ses indicateurs HCP 2014/2024 réels — **jamais de moyenne, jamais de valeur par pixel**. Une commune sans ligne HCP dans le fichier officiel est marquée « pas de ligne HCP ».
+- **Validation :** la jointure dynamique sur les rectangles des 3 parcelles pilotes reproduit exactement le mapping documenté (`tests/test_hcp_integration.py`).
+- **API :** `POST /hcp/context` accepte `geometry` (jointure dynamique) en plus de `preset_id` (mapping documenté).
+
+Les limites OSM sont des données communautaires (ODbL), **pas des limites administratives officielles HCP** — c'est indiqué dans l'interface et l'API.

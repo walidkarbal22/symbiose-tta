@@ -4,7 +4,7 @@
 
 **Application hébergée : https://symbiose-tta.streamlit.app/** (mode PRÉCALCULÉ, voir ci-dessous)
 
-Intégration HCP (Data-Territoires) : croisement des parcelles avec les **statistiques officielles du Haut-Commissariat au Plan** — cartographie de la pauvreté multidimensionnelle (mai 2025, échelle communale, RGPH 2014/2024), jointure spatiale documentée (voir `data/hcp/README.md`). Couche de **contexte territorial**, jamais une feature du modèle.
+Intégration HCP (Data-Territoires) : croisement des parcelles avec les **statistiques officielles du Haut-Commissariat au Plan** — cartographie de la pauvreté multidimensionnelle (mai 2025, échelle communale, RGPH 2014/2024), jointure spatiale documentée (presets) **et dynamique en temps réel** pour toute parcelle dessinée (limites communales OpenStreetMap, 59/162 communes couvertes, lacunes signalées, jamais devinées — voir `data/hcp/README.md`). Couche de **contexte territorial**, jamais une feature du modèle.
 
 Version cumulée : **Task 1** (carte carbone 300 m), **Task 2** (suivi NDVI Sentinel-2 2019/2024), **Task 3** (parcelles de démonstration, secours hors connexion, rapports, graphiques), **Task 4 / Vision 2.0** (intervalle d'incertitude calibré, carte de changement 2019-2024, scénarios économiques, modules d'aide à la décision). Le modèle XGBoost V4 (700 arbres), les 30 variables et les métadonnées de validation ont été conservés sans modification.
 
@@ -85,7 +85,8 @@ Test de connexion : `http://127.0.0.1:8000/health` et `http://127.0.0.1:8000/gee
 | `jury_assets/` | 2 PNG prêts pour le pitch + exemple **synthétique** PDF/CSV |
 | `scripts/build_demo_fixtures.py` | Regénère les exemples synthétiques avec le modèle V4 et des features hypothétiques |
 | `data/hcp/` | Données officielles HCP : pauvreté multidimensionnelle par commune (2014/2024), fichier brut + CSV extrait + mapping parcelles↔communes documenté |
-| `hcp_context.py` | Contexte socio-territorial HCP des parcelles (label `STATISTIQUE OFFICIELLE HCP`) |
+| `hcp_context.py` | Contexte socio-territorial HCP des parcelles (label `STATISTIQUE OFFICIELLE HCP`), jointure dynamique parcelle↔communes |
+| `scripts/fetch_osm_commune_boundaries*.py` | Collecte reproductible des limites communales OpenStreetMap (Nominatim, ODbL) |
 | `scripts/extract_hcp_poverty.py` | Extraction reproductible du classeur HCP officiel vers CSV |
 | `tests/` | Tests de régression Tasks 1-4 (61 tests) |
 | `symbiose_xgb_model_v4.json`, `model_metadata_v4.json` | Modèle V4 (30 variables) et métadonnées utilisés par l'API |

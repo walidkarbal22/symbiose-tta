@@ -27,7 +27,7 @@ from demo_support import (
 )
 from pitch_charts import validation_chart, importance_chart
 from report_export import summary_csv, pixels_csv, pdf_report
-from hcp_context import all_parcels_context, HCP_SOURCE
+from hcp_context import all_parcels_context, get_parcel_context_dynamic, HCP_SOURCE
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
@@ -311,6 +311,41 @@ with map_tab:
             f"Unité : {HCP_SOURCE['unit']} · années de référence : 2014 et 2024. "
             f"[Source officielle]({HCP_SOURCE['page_url']}) — provenance et méthode : `data/hcp/README.md`."
         )
+        _selected = st.session_state.get("symbiose_selected_geometry")
+        if _selected is not None:
+            _dyn = get_parcel_context_dynamic(_selected)
+            if _dyn["communes"]:
+                dyn_rows = []
+                for _c in _dyn["communes"]:
+                    _m = _c["indicators"]["metrics"] if _c.get("indicators") else None
+                    dyn_rows.append({
+                        "Commune HCP": _c["commune_name"].replace("Commune de ", "").replace("Commune d'", ""),
+                        "Recouvrement": f"{_c['overlap_pct']:.0f} %",
+                        "Taux pauvreté 2014": f"{_m['poverty_rate_pct']['value_2014']:.1f} %" if _m else "pas de ligne HCP",
+                        "Taux pauvreté 2024": f"{_m['poverty_rate_pct']['value_2024']:.1f} %" if _m else "pas de ligne HCP",
+                        "Δ 2014→2024": f"{_m['poverty_rate_pct']['delta_2014_2024']:+.1f} pts" if _m else "—",
+                        "MPI 2024": f"{_m['mpi']['value_2024']:.4f}" if _m else "—",
+                        "Vulnérabilité 2024": f"{_m['vulnerability_rate_pct']['value_2024']:.1f} %" if _m else "—",
+                    })
+                st.markdown("**Parcelle sélectionnée — jointure spatiale dynamique (temps réel)**")
+                st.dataframe(pd.DataFrame(dyn_rows), use_container_width=True, hide_index=True)
+            if _dyn["uncovered_pct"] > 0:
+                st.warning(
+                    f"{_dyn['uncovered_pct']:.0f} % de la parcelle tombe en dehors des limites communales "
+                    "OpenStreetMap disponibles (lacune documentée dans `data/hcp/osm_boundaries_provenance.json`) "
+                    "— commune indéterminée pour cette partie, aucune valeur n'est extrapolée."
+                )
+            if not _dyn["communes"]:
+                st.info("Aucune commune avec limite OSM disponible ne recouvre cette parcelle — "
+                        "aucune association n'est devinée.")
+            st.caption(
+                "Jointure spatiale réelle : polygone dessiné × limites communales OpenStreetMap (ODbL), "
+                "recouvrement surfacique ; chaque commune affichée séparément, jamais moyennée. "
+                f"Couverture : {_dyn['boundary_coverage']['matched']} communes de la zone avec limite OSM, "
+                f"{_dyn['boundary_coverage']['unmatched']} sans (lacune OpenStreetMap documentée)."
+            )
+            st.divider()
+            st.markdown("**Parcelles pilotes (rectangles indicatifs)**")
         hcp_rows = []
         for _pid, _ctx in all_parcels_context().items():
             _label = PRESETS[_pid]['label'].split(' — ')[0]

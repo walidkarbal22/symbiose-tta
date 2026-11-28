@@ -72,3 +72,48 @@ def test_parcel_context_complete():
             m = commune["metrics"]["poverty_rate_pct"]
             assert m["value_2024"] is not None and m["value_2014"] is not None
             assert m["delta_2014_2024"] is not None
+
+
+def test_dynamic_join_reproduces_preset_mapping():
+    """Dynamic join on the preset rectangles matches the documented mapping."""
+    from demo_support import PRESETS
+    from hcp_context import get_parcel_context_dynamic
+    expected = {
+        "talassemtane": {"Commune de Talambote": 62.3, "Commune de Bab Taza": 37.7},
+        "bab_berred": {"Commune de Bab Berred": 100.0},
+        "derdara": {"Commune de Derdara": 50.3, "Commune de Bab Taza": 49.7},
+    }
+    for pid, exp in expected.items():
+        ctx = get_parcel_context_dynamic(PRESETS[pid]["geometry"])
+        got = {c["commune_name"]: c["overlap_pct"] for c in ctx["communes"]}
+        assert set(got) == set(exp), f"{pid}: {got}"
+        for name, pct in exp.items():
+            assert abs(got[name] - pct) <= 1.0, f"{pid}/{name}: {got[name]} vs {pct}"
+        assert ctx["uncovered_pct"] <= 1.0
+
+
+def test_dynamic_join_every_commune_has_hcp_row():
+    from demo_support import PRESETS
+    from hcp_context import get_parcel_context_dynamic
+    ctx = get_parcel_context_dynamic(PRESETS["talassemtane"]["geometry"])
+    for c in ctx["communes"]:
+        assert c["hcp_row_available"] is True
+        assert c["indicators"]["metrics"]["poverty_rate_pct"]["value_2024"] is not None
+
+
+def test_dynamic_join_uncovered_area_is_explicit():
+    """A parcel outside all available boundaries yields zero communes + 100% uncovered, never a guess."""
+    from hcp_context import get_parcel_context_dynamic
+    far = {"type": "Polygon", "coordinates": [[[-4.0, 34.0], [-3.99, 34.0],
+                                               [-3.99, 34.01], [-4.0, 34.01], [-4.0, 34.0]]]}
+    ctx = get_parcel_context_dynamic(far)
+    assert ctx["communes"] == []
+    assert ctx["uncovered_pct"] == 100.0
+
+
+def test_dynamic_join_no_implausible_region_polygon():
+    """No boundary polygon may be region-sized (the Tétouan-region regression)."""
+    from hcp_context import load_commune_boundaries
+    for c in load_commune_boundaries():
+        km2 = c["geometry"].area * 111 * 95
+        assert km2 <= 1500, f"{c['commune_name']}: {km2:.0f} km2 implausible for a commune"

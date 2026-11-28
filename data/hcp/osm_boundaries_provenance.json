@@ -1,0 +1,889 @@
+{
+  "queried_at_utc": "2026-11-28T14:53:21Z",
+  "pass": 2,
+  "source": "OpenStreetMap via Nominatim (polygon_geojson), bounded viewbox lon -5.8..-4.5, lat 34.7..35.5; 1 req / 1.1 s per usage policy",
+  "license": "ODbL - OpenStreetMap contributors (community boundaries, not official HCP administrative limits)",
+  "matched": [
+    {
+      "commune_code": "11510101",
+      "commune_name": "Commune de Chefchaouen",
+      "osm_id": 4666456,
+      "osm_display_name": "Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ شفشاون, Chefchaouen ⴰⵛⵛⴰⵡⵏ شفشاون, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510303",
+      "commune_name": "Commune de Bab Berred",
+      "osm_id": 2563409,
+      "osm_display_name": "Bab Berred ⴱⴰⴱ ⴱⵔⵔⴷ باب برد, Caïdat de Bab Berred, Cercle de Bab Berred, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91052, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510323",
+      "commune_name": "Commune de Tamorot",
+      "osm_id": 2563402,
+      "osm_display_name": "Tamorot تمروت, Caïdat de Tamorot, Cercle de Bab Berred, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510501",
+      "commune_name": "Commune de Bab Taza",
+      "osm_id": 2563407,
+      "osm_display_name": "Bab Taza باب تازة, Caïdat de Bab Taza قيادة باب تازة, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91002, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510503",
+      "commune_name": "Commune de Bni Darkoul",
+      "osm_id": 2563408,
+      "osm_display_name": "Bni Darkoul بني دركول, Caïdat de Bni Darkoul قيادة بني دركول, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510507",
+      "commune_name": "Commune de Bni Salah",
+      "osm_id": 2563391,
+      "osm_display_name": "Bni Salah بني صالح, Caïdat de Bni Darkoul قيادة بني دركول, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510509",
+      "commune_name": "Commune de Derdara",
+      "osm_id": 2563413,
+      "osm_display_name": "Derdara الدردارة, Caïdat Derdara, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510511",
+      "commune_name": "Commune de Fifi",
+      "osm_id": 2563390,
+      "osm_display_name": "Fifi فيفي, Caïdat de Fifi قيادة فيفي, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510513",
+      "commune_name": "Commune de Laghdir",
+      "osm_id": 2563393,
+      "osm_display_name": "Laghdir لغدير, Caïdat de Tanaqoub, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510515",
+      "commune_name": "Commune de Tanaqoub",
+      "osm_id": 2563392,
+      "osm_display_name": "Tanaqoub تانقوب, Caïdat de Tanaqoub, Cercle de Bab Taza دائرة باب تازة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510607",
+      "commune_name": "Commune de Bni Ahmed Gharbia",
+      "osm_id": 3587342,
+      "osm_display_name": "Bni Ahmed Gharbia بني أحمد الغربية, Caïdat de Bni Ahmed, Cercle de Bni Ahmed, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510615",
+      "commune_name": "Commune de Mansoura",
+      "osm_id": 3587355,
+      "osm_display_name": "Mançoura المنصورة, Caïdat de Oued Malha, Cercle de Bni Ahmed, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510701",
+      "commune_name": "Commune de Bni Bouzra",
+      "osm_id": 2533869,
+      "osm_display_name": "Bni Bouzra بني بوزرة, Caïdat de Bou Ahmed, Cercle de Bou Ahmed دائرة بو أحمد, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510707",
+      "commune_name": "Commune de Steha",
+      "osm_id": 2533868,
+      "osm_display_name": "Stehat اسطيحة, Caïdat de Bou Ahmed, Cercle de Bou Ahmed دائرة بو أحمد, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91003, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510709",
+      "commune_name": "Commune de Talambote",
+      "osm_id": 2563401,
+      "osm_display_name": "Talambote تلمبوط, Caïdat de Talambote قيادة تلمبوط, Cercle de Bou Ahmed دائرة بو أحمد, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510711",
+      "commune_name": "Commune de Tassift",
+      "osm_id": 2563400,
+      "osm_display_name": "Tassift تاسيفت, Caïdat de Kaa Asrass قيادة قاع أسراس, Cercle de Bou Ahmed دائرة بو أحمد, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510713",
+      "commune_name": "Commune de Tizgane",
+      "osm_id": 2533867,
+      "osm_display_name": "Tizgane تزكان, Caïdat de Kaa Asrass قيادة قاع أسراس, Cercle de Bou Ahmed دائرة بو أحمد, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510909",
+      "commune_name": "Commune de Bni Rzine",
+      "osm_id": 2563406,
+      "osm_display_name": "Bni Rzine بني رزين, Caïdat de Bni Rzine, Cercle de Jebha, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91025, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510911",
+      "commune_name": "Commune de Bni Smih",
+      "osm_id": 2563405,
+      "osm_display_name": "Bni Smih بني سميح, Caïdat de Bni Rzine, Cercle de Jebha, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11510917",
+      "commune_name": "Commune de M'tioua",
+      "osm_id": 2563404,
+      "osm_display_name": "M'tioua متيوة, Caïdat de Jebha, Cercle de Jebha, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91153, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11511103",
+      "commune_name": "Commune de Bni Mansour",
+      "osm_id": 2563398,
+      "osm_display_name": "Beni Mansour بني منصور, Caïdat de Bni Mansour, Cercle d'Assifane دائرة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "11511105",
+      "commune_name": "Commune de Bni Selmane",
+      "osm_id": 2563399,
+      "osm_display_name": "Bni Selmane بني سلمان, Caïdat d'Assifane, Cercle d'Assifane دائرة, Province de Chefchaouen ⵜⵛⴻⴼⵜⵛⴰⵡⴻⵏ إقليم شفشاون, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310711",
+      "commune_name": "Commune de Souk L'qolla",
+      "osm_id": 2806008,
+      "osm_display_name": "Souk el Kolla ⵙⵓⵇ ⵍⵇⵯⵍⵍⴰ سوق القلة, caïdat de L’Qolla, Cercle de Loukous, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310715",
+      "commune_name": "Commune de Tatoft",
+      "osm_id": 2563445,
+      "osm_display_name": "Tatoufet ⵜⴰⵟⵓⴼⵜ تطفت, Cercle de Loukous, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 92202, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310903",
+      "commune_name": "Commune de Bni Arouss",
+      "osm_id": 2753080,
+      "osm_display_name": "Bni Arouss بني عروس, caïdat de Bni Aârouss, cercle de Moulay Abdeslam-Ben Mchich, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310905",
+      "commune_name": "Commune de Bni Garfett",
+      "osm_id": 4780256,
+      "osm_display_name": "caïdat de Bni Garfett, cercle de Moulay Abdeslam-Ben Mchich, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 92002, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310913",
+      "commune_name": "Commune de Tazroute",
+      "osm_id": 2806009,
+      "osm_display_name": "Tazroute تازروت, caïdat de Bni Aârouss, cercle de Moulay Abdeslam-Ben Mchich, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310915",
+      "commune_name": "Commune de Zaaroura",
+      "osm_id": 2806007,
+      "osm_display_name": "Zaaroura زعرورة, caïdat de Bni Garfett, cercle de Moulay Abdeslam-Ben Mchich, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14050701",
+      "commune_name": "Commune de Bni Quolla",
+      "osm_id": 2753084,
+      "osm_display_name": "Bni Quolla بني قلة, Caïdat de Bni Quolla, Cercle de Ouazzane دائرة وزان, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14050705",
+      "commune_name": "Commune de Masmouda",
+      "osm_id": 2753082,
+      "osm_display_name": "Masmouda مصمودة, Caïdat de Mzefroune, Cercle de Ouazzane دائرة وزان, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14050707",
+      "commune_name": "Commune de Mzefroune",
+      "osm_id": 2753081,
+      "osm_display_name": "Mzefroune امزفرون, Caïdat de Mzefroune, Cercle de Ouazzane دائرة وزان, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14050905",
+      "commune_name": "Commune de Brikcha",
+      "osm_id": 2563395,
+      "osm_display_name": "Brikcha أبريكشة, Caïdat de Brikcha, Cercle de Moqrissat دائرة مقريصات, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14050909",
+      "commune_name": "Commune de Moqrissat",
+      "osm_id": 4780573,
+      "osm_display_name": "Cercle de Moqrissat دائرة مقريصات, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91152, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14051107",
+      "commune_name": "Commune de Kalaat Bouqorra",
+      "osm_id": 2563389,
+      "osm_display_name": "Kalaat Booqorra قلعة بوقرة, Caïdat de Kalaat Booqorra قلعة بوقرة, Cercle de Zoumi, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14051111",
+      "commune_name": "Commune de Zoumi",
+      "osm_id": 2563388,
+      "osm_display_name": "Zoumi زومي, Caïdat de Zoumi, Cercle de Zoumi, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 91202, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710305",
+      "commune_name": "Commune de Bghaghza",
+      "osm_id": 2563439,
+      "osm_display_name": "Bghaghza اابغغزة, caïdat de Bni Idder بني يدر, Cercle de Jebala دائرة جبالة, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710309",
+      "commune_name": "Commune de Jbel Lahbib",
+      "osm_id": 6160750,
+      "osm_display_name": "Jbel Lahbib ⵊⴱⵍ ⵍⵃⴱⵉⴱ جبل لحبيب, Cercle de Jebala دائرة جبالة, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710311",
+      "commune_name": "Commune de Bni Idder",
+      "osm_id": 2563438,
+      "osm_display_name": "Bni Idder بني يدر, caïdat de Bni Idder بني يدر, Cercle de Jebala دائرة جبالة, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710513",
+      "commune_name": "Commune de Bni Leit",
+      "osm_id": 2533872,
+      "osm_display_name": "Bni Leit بني ليت, Caïdat de Bni Hassan قيادة بني حسان, Cercle de Tétouan دائرة تطوان, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710515",
+      "commune_name": "Commune de Bni Said",
+      "osm_id": 2533865,
+      "osm_display_name": "Bni Saïd بني سعيد, Caïdat de Bni Said بني سعيد, Cercle de Tétouan دائرة تطوان, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710525",
+      "commune_name": "Commune de Zaouiat Sidi Kacem",
+      "osm_id": 2480067,
+      "osm_display_name": "Zaouiat Sidi Kacem زاوية سيدي قاسم, Caïdat de Bni Said بني سعيد, Cercle de Tétouan دائرة تطوان, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710527",
+      "commune_name": "Commune de Zinat",
+      "osm_id": 2480070,
+      "osm_display_name": "Zinat زينة, caidat de Bni Karrich بن قريش, Cercle de Tétouan دائرة تطوان, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15730103",
+      "commune_name": "Commune de Martil",
+      "osm_id": 736904998,
+      "osm_display_name": "Barrage Martil, Zinat زينة, caidat de Bni Karrich بن قريش, Cercle de Tétouan دائرة تطوان, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310311",
+      "commune_name": "Commune de Ratba",
+      "osm_id": 3549850,
+      "osm_display_name": "Ratba الرتبة, Caïdat de Oudka, Cercle de Ghafsai, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, 34102, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310313",
+      "commune_name": "Commune de Sidi Haj M'hamed",
+      "osm_id": 3658360,
+      "osm_display_name": "Sidi Haj M’hamed سيدي الحاج امحمد, caïdat de Beni Zeroual, Cercle de Ghafsai, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310319",
+      "commune_name": "Commune de Tabouda",
+      "osm_id": 2753144,
+      "osm_display_name": "Tabouda تبودة, Caïdat de Tafrante, Cercle de Ghafsai, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, 34014, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15110507",
+      "commune_name": "Commune de Dar Chaoui",
+      "osm_id": 4778672,
+      "osm_display_name": "Caïdat de Dar Chaoui قيادة دار الشاوي, Cercle de Tanger, Préfecture de Tanger-Assilah عمالة طنجة-أصيلة, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 90052, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710307",
+      "commune_name": "Commune de Bni Harchen",
+      "osm_id": 2563432,
+      "osm_display_name": "Bni Harchen بني حرشن, Jbel Lahbib ⵊⴱⵍ ⵍⵃⴱⵉⴱ جبل لحبيب, Cercle de Jebala دائرة جبالة, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710321",
+      "commune_name": "Commune de Sahtryine",
+      "osm_id": 2826523,
+      "osm_display_name": "Sahtryine السحتريين, caïdat de Bni Idder بني يدر, Cercle de Jebala دائرة جبالة, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "15710523",
+      "commune_name": "Commune de Zaitoune",
+      "osm_id": 2480068,
+      "osm_display_name": "Zaïtoune ⵣⵉⵜⵓⵏ زيتون, caidat de Azla أذلاء, Cercle de Tétouan دائرة تطوان, Province de Tétouan إقليم تطوان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "13310703",
+      "commune_name": "Commune de Ksar Bjir",
+      "osm_id": 2563440,
+      "osm_display_name": "Ksar Bjir قصر بجير, caïdat de Sidi Slama, Cercle de Loukous, Province de Larache إقليم العرائش, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14050715",
+      "commune_name": "Commune de Sidi Redouane",
+      "osm_id": 2810039,
+      "osm_display_name": "Sidi Redouane سيدي رضوان, Caïdat de Sidi Redouane, Cercle de Ouazzane دائرة وزان, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 16202, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14051317",
+      "commune_name": "Commune de Teroual",
+      "osm_id": 2810051,
+      "osm_display_name": "Teroual تروال, Caïdat de Teroual, Cercle d'Al Ouahda, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, 16252, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "14051319",
+      "commune_name": "Commune de Zghira",
+      "osm_id": 2810053,
+      "osm_display_name": "Zghira ازغيرة, Caïdat de Teroual, Cercle d'Al Ouahda, Province de Ouezzane إقليم وزان, Tanger-Tétouan-Al Hoceïma ⵟⴰⵏⵊ-ⵟⵉⵜⴰⵡⵉⵏ-ⵍⵃⵓⵙⵉⵎⴰ طنجة تطوان الحسيمة, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310315",
+      "commune_name": "Commune de Sidi Mokhfi",
+      "osm_id": 2754996,
+      "osm_display_name": "Sidi El Mokhfi سيدي المخفي, caïdat de Sidi El Mokhfi, Cercle de Ghafsai, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310323",
+      "commune_name": "Commune de Timezgana",
+      "osm_id": 3549837,
+      "osm_display_name": "Timezgana تمزكانة, caïdat de Sidi El Mokhfi, Cercle de Ghafsai, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310321",
+      "commune_name": "Commune de Tafrant",
+      "osm_id": 2753143,
+      "osm_display_name": "Tafrant تافرانت, Caïdat de Tafrante, Cercle de Ghafsai, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, 34013, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310709",
+      "commune_name": "Commune de Bouhouda",
+      "osm_id": 2754982,
+      "osm_display_name": "Bouhouda ⴱⵓⵀⵓⴷⴰ بوهودة, caïdat de Bouhouda, Cercle de Taounate دائرة تاونات, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, 34006, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    },
+    {
+      "commune_code": "35310713",
+      "commune_name": "Commune de Khlalfa",
+      "osm_id": 2754997,
+      "osm_display_name": "Khlalfa اخلالفة, caïdat de Bouhouda, Cercle de Taounate دائرة تاونات, Province de Taounate إقليم تاونات, Fès-Meknès ⴼⴰⵙ-ⵎⴽⵏⴰⵙ فاس-مكناس, 34002, Maroc ⵍⵎⵖⵔⵉⴱ المغرب"
+    }
+  ],
+  "unmatched": [
+    {
+      "commune_code": "15110105",
+      "commune_name": "Arrondissement de Mghogha",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110106",
+      "commune_name": "Arrondissement de Souani",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110103",
+      "commune_name": "Arrondissement de Bni Makada",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110107",
+      "commune_name": "Arrondissement de Médina",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110101",
+      "commune_name": "Commune d'Assilah",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110109",
+      "commune_name": "Commune de Gueznaia",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110519",
+      "commune_name": "Commune de Hjar Ennhal",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110501",
+      "commune_name": "Commune d'Al Manzla",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110517",
+      "commune_name": "Commune de Laaouama",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110505",
+      "commune_name": "Commune de Sebt Azzinate",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110303",
+      "commune_name": "Commune d'Aquouass Briech",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110315",
+      "commune_name": "Commune de Had Al Gharbia",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110311",
+      "commune_name": "Commune de Sahel Chamali",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15110313",
+      "commune_name": "Commune de Sidi Lyamani",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15730105",
+      "commune_name": "Commune de M'diq",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15730101",
+      "commune_name": "Commune de Fnideq",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15730107",
+      "commune_name": "Commune d'Allyene",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15730109",
+      "commune_name": "Commune de Belyounech",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710107",
+      "commune_name": "Commune d'Oued Laou",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710301",
+      "commune_name": "Commune d'Ain Lahsan",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710319",
+      "commune_name": "Commune de Souk Kdim",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710303",
+      "commune_name": "Commune d'Al Kharroub",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710315",
+      "commune_name": "Commune de Mallalienne",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710317",
+      "commune_name": "Commune de Saddina",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710501",
+      "commune_name": "Commune d'Al Hamra",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710505",
+      "commune_name": "Commune d'Al Oued",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710519",
+      "commune_name": "Commune d'Oulad Ali Mansour",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710517",
+      "commune_name": "Commune de Dar Bni Karrich",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710507",
+      "commune_name": "Commune d'Azla",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270509",
+      "commune_name": "Commune de Malloussa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270501",
+      "commune_name": "Commune d'Al Bahraoyine",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270505",
+      "commune_name": "Commune de Ksar Sghir",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270311",
+      "commune_name": "Commune de Jouamaa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270305",
+      "commune_name": "Commune d'Anjra",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270321",
+      "commune_name": "Commune de Taghramt",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "12270313",
+      "commune_name": "Commune de Ksar El Majaz",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13310101",
+      "commune_name": "Commune de Ksar El Kebir",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13310103",
+      "commune_name": "Commune de Larache",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13310705",
+      "commune_name": "Commune de Laouamra",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13310717",
+      "commune_name": "Commune de Zouada",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13310701",
+      "commune_name": "Commune de Boujedyane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13310901",
+      "commune_name": "Commune d'Ayacha",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13311111",
+      "commune_name": "Commune de Sahel",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13311107",
+      "commune_name": "Commune de Rissana Chamalia",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13311109",
+      "commune_name": "Commune de Rissana Janoubia",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13311103",
+      "commune_name": "Commune d'Oulad Ouchih",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13311112",
+      "commune_name": "Commune de Souaken",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "13311113",
+      "commune_name": "Commune de Souk Tolba",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "11510313",
+      "commune_name": "Commune d'Iounane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "11510901",
+      "commune_name": "Commune d'Amtar",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "11510919",
+      "commune_name": "Commune d'Ouaouzgane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "11510605",
+      "commune_name": "Commune de Bni Ahmed Cherqia",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "11510621",
+      "commune_name": "Commune d'Oued Malha",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "11510505",
+      "commune_name": "Commune de Bni Faghloum",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14050109",
+      "commune_name": "Commune d'Ouezzane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14051309",
+      "commune_name": "Commune d'Ouannana",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14051303",
+      "commune_name": "Commune de Lamjaara",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14051311",
+      "commune_name": "Commune de Sidi Ahmed Cherif",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14051313",
+      "commune_name": "Commune de Sidi Bousber",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14050903",
+      "commune_name": "Commune d'Asjen",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "14050901",
+      "commune_name": "Commune d'Ain Beida",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310105",
+      "commune_name": "Commune de Taounate",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310103",
+      "commune_name": "Commune de Karia Ba Mohamed",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310101",
+      "commune_name": "Commune de Rhafsai",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310107",
+      "commune_name": "Commune de Thar Es-Souk",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310109",
+      "commune_name": "Commune de Tissa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310503",
+      "commune_name": "Commune de Bouchabel",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310507",
+      "commune_name": "Commune de Jbabra",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310517",
+      "commune_name": "Commune de Sidi El Abed",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310509",
+      "commune_name": "Commune de Loulja",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310513",
+      "commune_name": "Commune de Moulay Abdelkrim",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310501",
+      "commune_name": "Commune de Bni Snous",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310515",
+      "commune_name": "Commune de Moulay Bouchta",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310511",
+      "commune_name": "Commune de Mkansa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310505",
+      "commune_name": "Commune de Rhouazi",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310309",
+      "commune_name": "Commune d'Ourtzarh",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310303",
+      "commune_name": "Commune de Galaz",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310317",
+      "commune_name": "Commune de Sidi Yahia Bni Zeroual",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310307",
+      "commune_name": "Commune d'Oudka",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310301",
+      "commune_name": "Commune d'El Bibane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310305",
+      "commune_name": "Commune de Kissane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310701",
+      "commune_name": "Commune d'Ain Mediouna",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310703",
+      "commune_name": "Commune de Bni Oulid",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310707",
+      "commune_name": "Commune de Bouadel",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310721",
+      "commune_name": "Commune de Zrizer",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310717",
+      "commune_name": "Commune de Rghioua",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310715",
+      "commune_name": "Commune de Mezraoua",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310719",
+      "commune_name": "Commune de Tamedit",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310705",
+      "commune_name": "Commune de Bni Ounjel Tafraout",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310711",
+      "commune_name": "Commune de Fennassa Bab El Hit",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310909",
+      "commune_name": "Commune d'El Bsabsa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310913",
+      "commune_name": "Commune d'Oued Jemaa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310921",
+      "commune_name": "Commune de Ras El Oued",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310923",
+      "commune_name": "Commune de Sidi M'hamed Ben Lahcen",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310905",
+      "commune_name": "Commune d'Ain Maatouf",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310901",
+      "commune_name": "Commune d'Ain Aicha",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310917",
+      "commune_name": "Commune d'Oulad Daoud",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310907",
+      "commune_name": "Commune de Bouarouss",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310903",
+      "commune_name": "Commune d'Ain Legdah",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310915",
+      "commune_name": "Commune d'Oulad Ayyad",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310911",
+      "commune_name": "Commune de Messassa",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "35310919",
+      "commune_name": "Commune d'Outabouabane",
+      "reason": "no result in bounded viewbox (pass 1)"
+    },
+    {
+      "commune_code": "15710111",
+      "commune_name": "Commune de Tétouan",
+      "reason": "Nominatim returned the TTA region polygon; rejected as implausible, re-fetch pending"
+    }
+  ],
+  "pass2_note": "Unbounded Nominatim search; accepted only candidates whose display name ties them to the TTA region / a study-zone province and whose polygon intersects the study bbox.",
+  "rejected_implausible_geometry": [
+    {
+      "commune_code": "15710111",
+      "commune_name": "Commune de Tétouan",
+      "osm_id": 1592819,
+      "approx_km2": 16849,
+      "reason": "polygon area implausible for a commune (matched a higher-level OSM relation); boundary pending re-fetch, commune reported without boundary"
+    }
+  ]
+}

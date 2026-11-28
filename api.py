@@ -1317,17 +1317,23 @@ class HcpContextInput(BaseModel):
 def hcp_context_endpoint(data: HcpContextInput) -> dict[str, Any]:
     """Official HCP commune-level context (multidimensional poverty 2014/2024).
 
-    Scope: the documented preset parcels only. The parcel -> commune association
-    is a precomputed, documented spatial join (data/hcp/commune_mapping.json);
-    arbitrary geometries are refused rather than guessed.
+    Scope: preset parcels (documented precomputed join) or any arbitrary
+    polygon (real dynamic spatial join against OSM commune boundaries,
+    data/hcp/processed/osm_communes_study_zone.geojson). Communes without an
+    available OSM boundary are reported as uncovered, never guessed.
     """
-    from hcp_context import get_parcel_context, HCP_SOURCE
+    from hcp_context import get_parcel_context, get_parcel_context_dynamic, HCP_SOURCE
+    if data.geometry:
+        try:
+            return get_parcel_context_dynamic(data.geometry)
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=f"Géométrie invalide : {exc}") from exc
     if not data.preset_id:
         raise HTTPException(
             status_code=400,
-            detail=("preset_id requis : l'association parcelle -> commune HCP est "
-                    "pré-calculée et documentée (data/hcp/commune_mapping.json) ; "
-                    "les géométries arbitraires ne sont pas associées automatiquement."),
+            detail=("preset_id ou geometry requis : jointure spatiale documentée "
+                    "(presets, data/hcp/commune_mapping.json) ou dynamique "
+                    "(polygone arbitraire × limites OSM)."),
         )
     ctx = get_parcel_context(data.preset_id)
     if ctx is None:
