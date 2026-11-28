@@ -41,23 +41,28 @@ def _ensure_local_api(base_url: str) -> None:
         return
     except requests.RequestException:
         pass
-    import subprocess
     import sys
+    import threading
     import time
 
-    log_path = PROJECT_DIR / ".uvicorn_autospawn.log"
-    log_file = open(log_path, "ab")
-    subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "api:app", "--host", "127.0.0.1", "--port", base_url.rsplit(":", 1)[-1]],
-        cwd=str(PROJECT_DIR), stdout=log_file, stderr=subprocess.STDOUT,
-        start_new_session=True,
-    )
+    def _serve() -> None:
+        try:
+            import uvicorn
+            from api import app as _api_app
+            uvicorn.run(_api_app, host="127.0.0.1", port=int(base_url.rsplit(":", 1)[-1]), log_level="info")
+        except Exception:
+            import traceback
+            print("[symbiose] in-process API thread failed:", file=sys.stderr)
+            traceback.print_exc()
+
+    threading.Thread(target=_serve, daemon=True, name="symbiose-api").start()
     for _ in range(90):
         try:
             _API_SESSION.get(f"{base_url}/health", timeout=2)
             return
         except requests.RequestException:
             time.sleep(1)
+    print("[symbiose] local API did not become healthy within 90s", file=sys.stderr)
 
 
 _DEFAULT_API_URL = os.getenv("SYMBIOSE_API_URL", "http://127.0.0.1:8000")
