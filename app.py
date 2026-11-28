@@ -91,6 +91,15 @@ _DEFAULT_API_URL = os.getenv("SYMBIOSE_API_URL", "http://127.0.0.1:8000")
 _ensure_local_api(_DEFAULT_API_URL)
 if st.query_params.get("debug") == "1":
     st.sidebar.caption("diag")
+    try:
+        _API_DIAG["secrets_flag"] = str(st.secrets.get("SYMBIOSE_OFFLINE_LABEL", ""))
+    except Exception as _exc:
+        _API_DIAG["secrets_error"] = f"{type(_exc).__name__}: {_exc}"
+    try:
+        _API_DIAG["gee_health"] = _API_SESSION.get(f"{_DEFAULT_API_URL}/gee/health", timeout=20).json()
+    except Exception as _exc:
+        _API_DIAG["gee_health_error"] = f"{type(_exc).__name__}: {_exc}"
+    _API_DIAG["offline_label_result"] = _offline_label_enabled(_DEFAULT_API_URL)
     st.sidebar.json(_API_DIAG)
 
 st.set_page_config(
