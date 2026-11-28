@@ -206,9 +206,36 @@ def load_model() -> None:
         model = None
 
 
+def _ee_service_account_key() -> dict[str, Any] | None:
+    """Service-account JSON for non-interactive GEE access on hosted deployments.
+
+    Provided via SYMBIOSE_GEE_SA_KEY_JSON (full JSON string) or a file path in
+    SYMBIOSE_GEE_SA_KEY_PATH. The key lives only in the host's secrets/env,
+    never in the repo.
+    """
+    raw = os.getenv("SYMBIOSE_GEE_SA_KEY_JSON", "").strip()
+    path = os.getenv("SYMBIOSE_GEE_SA_KEY_PATH", "").strip()
+    if not raw and path:
+        try:
+            raw = Path(path).read_text(encoding="utf-8").strip()
+        except OSError:
+            raw = ""
+    if not raw:
+        return None
+    try:
+        info = json.loads(raw)
+    except ValueError:
+        return None
+    if info.get("type") != "service_account" or not info.get("client_email"):
+        return None
+    return info
+
+
 def _ee_credentials_present() -> bool:
     """Cheap pre-check so ee.Initialize (and its google.auth metadata lookup)
     never runs on hosts with no credentials - that lookup can hang there."""
+    if _ee_service_account_key() is not None:
+        return True
     if os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
         return True
     cred_file = Path.home() / ".config" / "earthengine" / "credentials"
@@ -223,14 +250,23 @@ def initialize_earth_engine() -> None:
     if ee is None:
         _gee_error = "earthengine-api is not installed. Run: python -m pip install earthengine-api"
         raise RuntimeError(_gee_error)
-    if not _ee_credentials_present():
+    sa_key = _ee_service_account_key()
+    if sa_key is None and not _ee_credentials_present():
         _gee_error = (
-            "No Earth Engine credentials on this host (no GOOGLE_APPLICATION_CREDENTIALS "
-            "and no ~/.config/earthengine/credentials). Instance running in precomputed cache mode."
+            "No Earth Engine credentials on this host (no GEE service account in env/secrets, "
+            "no GOOGLE_APPLICATION_CREDENTIALS and no ~/.config/earthengine/credentials). "
+            "Instance running in precomputed cache mode."
         )
         raise RuntimeError(_gee_error)
     try:
-        ee.Initialize(project=GEE_PROJECT)
+        if sa_key is not None:
+            credentials = ee.ServiceAccountCredentials(
+                sa_key["client_email"],
+                key_data=json.dumps(sa_key),
+            )
+            ee.Initialize(credentials, project=GEE_PROJECT)
+        else:
+            ee.Initialize(project=GEE_PROJECT)
         _gee_initialized = True
         _gee_error = None
     except Exception as exc:
